@@ -173,3 +173,25 @@ events — without it, a user test produces no data.
 npm install && npm run dev     # http://localhost:3000
 npm test                       # 30 tests, mostly the safety logic
 ```
+
+---
+
+## Side project: menopause companion front-door test
+
+A landing page for a proposed perimenopause/menopause companion ("Hearth" is
+a working name), to measure interest before building anything. Concept brief:
+https://claude.ai/artifact/MkqHEUE2cW1aaDBBsFAakC
+
+- **Page:** `public/companion/index.html`, served at `/companion` by a rewrite
+  in `next.config.ts`. One static file on purpose, so the same file can also
+  be previewed as a Claude artifact. There, the API is unreachable and the
+  page says sign-ups are collected on the live site.
+- **API:** `src/app/api/companion/route.ts` records views, waitlist emails and
+  two optional answers (features wanted, monthly price band). No IP, user
+  agent or symptom data.
+- **One SQL step:** run `supabase/companion-waitlist.sql`. It also holds the
+  queries for conversion by ad source, features wanted and price.
+- **Ad links:** add `utm_source`, `utm_campaign` and `v` (page variant) to the
+  URL, e.g. `/companion?utm_source=meta&utm_campaign=sleep&v=a`.
+- **Guard rails:** a wellness companion, never medical advice. The page says
+  so, and nothing on it claims to treat symptoms.

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth: a companion for perimenopause and menopause</title>
+<meta name="claude:search" content="A landing page with a waitlist sign-up for Hearth, a proposed companion app for perimenopause and menopause that checks in by message, notices patterns, prepares a summary for doctor visits and suggests recipes. It shows a phone-style chat mock-up, a feature list, a plain statement of what the app will not do, and an email sign-up form with two optional follow-up questions. Similar to a startup's coming-soon or fake-door test page.">
+<meta name="description" content="Hearth checks in with you, listens, and helps you see your own patterns through perimenopause and menopause. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--plum:#3a1d38;--plum2:#4d2849;--blush:#f8e4dc;--apricot:#ffb07c;--apricot-ink:#7a3410;
+--bg:light-dark(#ffffff,#1b1119);--ink:light-dark(#241622,#f6ebe9);--muted:light-dark(#6d5a69,#c4b0bd);
+--line:light-dark(#ecdfe2,#3a2a37);--soft:light-dark(#fbf3f0,#251823);--field:light-dark(#ffffff,#2a1b28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,54px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{background:var(--plum);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:24px;text-decoration:none}
+.navlink{color:var(--blush);text-decoration:none;font-weight:500;padding:10px 4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:28px 0 72px}
+.hero p.lead{font-size:19px;color:var(--blush);max-width:34em;margin:18px 0 26px}
+.badge{display:inline-block;background:rgba(255,176,124,.16);color:var(--apricot);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+form.join{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+form.join input[type=email]{flex:1 1 240px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
+header.top form.join input[type=email]{border-color:transparent;background:#fff;color:#241622}
+button{font:inherit;cursor:pointer}
+.btn{height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--apricot);color:#3a1708;font-weight:600;font-size:16px}
+.btn:hover{filter:brightness(1.05)}
+:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+.fine{font-size:14px;color:var(--blush);opacity:.85;margin-top:12px;max-width:34em}
+.msg{font-size:15px;margin-top:12px;min-height:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* phone */
+.phone{justify-self:center;width:min(100%,360px);background:#120a11;border-radius:42px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.screen{background:#fff6f2;border-radius:32px;padding:18px 14px 20px;color:#241622;min-height:520px;display:flex;flex-direction:column;gap:10px}
+.chathead{display:flex;align-items:center;gap:10px;padding:2px 6px 12px;border-bottom:1px solid #f0dcd5;margin-bottom:4px}
+.chathead b{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600}
+.chathead span{font-size:13px;color:#8a7380;display:block;line-height:1.2}
+.b{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45}
+.b.h{background:var(--plum);color:#fff;border-bottom-left-radius:6px}
+.b.me{background:#ffd9c2;align-self:flex-end;border-bottom-right-radius:6px}
+.b small{display:block;opacity:.7;font-size:12px;margin-top:4px}
+.chip{align-self:flex-start;background:#fff;border:1px solid #ecd3c9;border-radius:12px;padding:10px 12px;font-size:13px;max-width:88%}
+.chip b{display:block;font-size:13px;margin-bottom:2px}
+/* sections */
+section{padding:80px 0}
+.blush{background:var(--soft)}
+.intro{max-width:46em;color:var(--muted);font-size:18px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px}
+.feat{padding-top:18px;border-top:3px solid var(--plum)}
+:root[data-theme=dark] .feat{border-top-color:var(--apricot)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat{border-top-color:var(--apricot)}}
+.feat p{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:start}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,6vw,64px);line-height:1;color:var(--plum)}
+:root[data-theme=dark] .big{color:var(--apricot)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--apricot)}}
+.src{font-size:13px;color:var(--muted)}
+.not{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.not ul{margin:0;padding:0;list-style:none}
+.not li{padding:12px 0;border-bottom:1px solid var(--line)}
+.not li b{display:block}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:600;cursor:pointer;font-size:17px;min-height:28px}
+.faq p{color:var(--muted);margin:10px 0 0}
+.cta{background:var(--plum);color:#fff;text-align:left}
+.cta p{color:var(--blush)}
+footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
+/* after sign-up */
+.after{display:none;background:#fff;color:#241622;border-radius:20px;padding:22px;max-width:520px}
+.after.on{display:block}
+form.join[hidden]{display:none}
+.cta .after p,.after .msg{color:#5a4656}
+.after h3{font-size:22px}
+.after fieldset{border:0;padding:0;margin:14px 0 4px}
+.after legend{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #ecd3c9;border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15px}
+.opts input{width:18px;height:18px;accent-color:var(--plum)}
+.after .btn{margin-top:14px;background:var(--plum);color:#fff}
+.preview{background:#fff3cd;color:#5c4400;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:12px;display:none}
+.preview.on{display:block}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:56px}.not{grid-template-columns:minmax(0,1fr)}section{padding:60px 0}}
+@media(prefers-reduced-motion:no-preference){.b{animation:pop .45s ease both}.b:nth-child(3){animation-delay:.3s}.b:nth-child(4){animation-delay:.6s}.b:nth-child(5){animation-delay:.9s}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" id="top">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffb07c"/><path d="M16 7c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C10 13.5 13 11 16 7z" fill="#3a1d38"/></svg>
+        <span>Hearth</span>
+      </a>
+      <a class="navlink" href="#join">Join the waitlist</a>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <span class="badge">Now building · join the waitlist</span>
+        <h1>A companion for perimenopause that checks in on you.</h1>
+        <p class="lead">Hearth sends you a short message, listens to how you're really doing, and helps you see your own patterns. Then it helps you walk into your doctor's office prepared.</p>
+        <form class="join" data-place="hero" novalidate>
+          <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+          <button class="btn" type="submit">Get early access</button>
+        </form>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="preview">This is a preview. Sign-ups are collected on the live site, not here.</p>
+        <p class="fine">Free to join. We'll only email you about Hearth, and every email has an unsubscribe link.</p>
+      </div>
+
+      <div class="phone" aria-label="Example conversation with Hearth">
+        <div class="screen">
+          <div class="chathead">
+            <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#3a1d38"/><path d="M16 7c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C10 13.5 13 11 16 7z" fill="#ffb07c"/></svg>
+            <div><b>Hearth</b><span>Tuesday, 7:42 am</span></div>
+          </div>
+          <div class="b h">Morning. How did you sleep?</div>
+          <div class="b me">Badly. Woke up twice, boiling hot around 3.</div>
+          <div class="b h">I'm sorry. That's the third rough night this week, and all three came after a glass of wine at dinner. Want to try a few evenings without and see?</div>
+          <div class="b me">Sure. And add the night sweats to my list for Dr. Patel?</div>
+          <div class="chip"><b>Added to your visit summary</b>Night sweats: 3 nights this week, around 3 am</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Less tracking. More being heard.</h2>
+    <p class="intro">Most apps wait for you to remember to log things. Hearth reaches out first, and your replies become the record, in your own words.</p>
+    <div class="grid">
+      <div class="feat"><h3>Check-ins that come to you</h3><p>A short message at a time you choose. Reply in a sentence, or tap two buttons on busy days. It backs off when you want quiet.</p></div>
+      <div class="feat"><h3>Your patterns, spotted</h3><p>Hearth notices what you might miss across weeks: sleep, mood, energy, cycles, and what seems to make them better or worse for you.</p></div>
+      <div class="feat"><h3>Your week, explained</h3><p>A short weekly note on what this stage often brings, what your own check-ins show, and one small thing to try.</p></div>
+      <div class="feat"><h3>Ready for your doctor</h3><p>A one-page summary of your symptoms, cycle changes and questions, so a ten-minute appointment actually gets somewhere.</p></div>
+      <div class="feat"><h3>Recipe ideas from your kitchen</h3><p>Everyday meals built from what you already have, that work for the whole family, around what you've noticed suits you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blush">
+  <div class="wrap">
+    <h2>You shouldn't have to figure this out alone.</h2>
+    <div class="facts">
+      <div>
+        <div class="big">8 in 10</div>
+        <p>midlife women with menopause symptoms in a large 2025 Mayo Clinic survey had not sought care for them.</p>
+        <p class="src"><a href="https://newsnetwork.mayoclinic.org/discussion/mayo-clinic-study-finds-majority-of-midlife-women-with-menopause-symptoms-do-not-seek-care">Mayo Clinic News Network, 2025</a></p>
+      </div>
+      <div>
+        <div class="big">7+ years</div>
+        <p>is how long frequent hot flashes and night sweats often last, according to the long-running SWAN study.</p>
+        <p class="src"><a href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2110996">Avis et al., JAMA Internal Medicine, 2015</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap not">
+    <div>
+      <h2>A companion, not a doctor.</h2>
+      <p class="intro">Hearth listens, keeps track and helps you prepare. Decisions about your health belong with you and your clinician, so Hearth is built to support those conversations, never to replace them.</p>
+    </div>
+    <ul>
+      <li><b>It won't diagnose you.</b>It describes what your check-ins show, in plain words.</li>
+      <li><b>It won't tell you what to take.</b>Questions about hormones, medication or supplements go on your list for your doctor.</li>
+      <li><b>It knows when to step back.</b>Some symptoms always get a clear "please see a doctor", not a chat.</li>
+      <li><b>Your data stays yours.</b>We will never sell it or share it with advertisers.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="blush faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>When will Hearth be available?</summary><p>We're building it now. People on the waitlist get early access first, and we'll email you when it's ready.</p></details>
+    <details><summary>How much will it cost?</summary><p>We haven't decided yet. Waitlist members will hear first, and early members will get a founding-member offer.</p></details>
+    <details><summary>Who is it for?</summary><p>Anyone noticing changes in their 40s or 50s, whether you're sure it's perimenopause or just wondering. You don't need a diagnosis to start.</p></details>
+    <details><summary>What do you do with my email?</summary><p>We use it only to send you news about Hearth and your early-access invite. Every email has an unsubscribe link, and we never sell or share your address.</p></details>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <div class="wrap">
+    <h2>Be one of the first to try Hearth.</h2>
+    <p>Join the waitlist and help shape what we build.</p>
+    <form class="join" data-place="footer" novalidate>
+      <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+      <button class="btn" type="submit">Get early access</button>
+    </form>
+    <p class="msg" role="status" aria-live="polite"></p>
+    <p class="preview">This is a preview. Sign-ups are collected on the live site, not here.</p>
+
+    <div class="after" id="after">
+      <h3>You're on the list.</h3>
+      <p>Two quick, optional questions help us build the right thing.</p>
+      <form id="ask">
+        <fieldset>
+          <legend>Which would you use most? Pick any.</legend>
+          <div class="opts" id="o-help"></div>
+        </fieldset>
+        <fieldset>
+          <legend>What would you pay for Hearth each month?</legend>
+          <div class="opts" id="o-price"></div>
+        </fieldset>
+        <button class="btn" type="submit">Send answers</button>
+        <p class="msg" id="ask-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Hearth is a working name for a product in development. It is a wellness companion and does not provide medical advice, diagnosis or treatment.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const API = "/api/companion";
+  const HELP = [["checkins","Daily check-ins"],["patterns","Spotting my patterns"],["weekly","Weekly explainers"],["doctor","Doctor visit summary"],["recipes","Recipe ideas"]];
+  const PRICE = [["free","Only if free"],["5","Up to $5"],["10","Up to $10"],["15","Up to $15"],["more","More than $15"]];
+
+  const qs = new URLSearchParams(location.search);
+  const ctx = {
+    source: qs.get("utm_source") || "",
+    medium: qs.get("utm_medium") || "",
+    campaign: qs.get("utm_campaign") || "",
+    variant: qs.get("v") || "a",
+    referrer: document.referrer ? new URL(document.referrer).hostname : ""
+  };
+  let ref = null;
+  let live = true;
+
+  function visitId() {
+    try {
+      let v = sessionStorage.getItem("hearth:visit");
+      if (!v) { v = crypto.randomUUID(); sessionStorage.setItem("hearth:visit", v); }
+      return v;
+    } catch { return ""; }
+  }
+
+  async function send(body) {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...body, ...ctx, visit: visitId() })
+    });
+    if (!res.ok) throw new Error("status " + res.status);
+    return res.json();
+  }
+
+  function showPreview() {
+    live = false;
+    for (const p of document.querySelectorAll(".preview")) p.classList.add("on");
+  }
+
+  // Count the visit. If the API can't be reached (a static preview), say so.
+  send({ type: "view" }).catch(showPreview);
+
+  const opts = (list, name, kind) => list.map(([v, t]) =>
+    `<label><input type="${kind}" name="${name}" value="${v}"> ${t}</label>`).join("");
+  document.getElementById("o-help").innerHTML = opts(HELP, "help", "checkbox");
+  document.getElementById("o-price").innerHTML = opts(PRICE, "price", "radio");
+
+  const valid = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 254;
+
+  for (const form of document.querySelectorAll("form.join")) {
+    const msg = form.nextElementSibling;
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const email = form.email.value.trim();
+      if (!valid(email)) { msg.textContent = "Please enter a valid email address."; form.email.focus(); return; }
+      if (!live) { msg.textContent = "Preview only: on the live site this would add you to the waitlist."; return; }
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      msg.textContent = "Adding you…";
+      try {
+        const r = await send({ type: "signup", email, company: form.company.value, place: form.dataset.place });
+        ref = r.ref || null;
+        for (const f of document.querySelectorAll("form.join")) { f.hidden = true; f.nextElementSibling.textContent = ""; }
+        msg.textContent = "";
+        const after = document.getElementById("after");
+        after.classList.add("on");
+        document.getElementById("join").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        after.querySelector("input").focus({ preventScroll: true });
+      } catch {
+        msg.textContent = "Something went wrong. Please try again in a moment.";
+        btn.disabled = false;
+      }
+    });
+  }
+
+  document.getElementById("ask").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    const help = [...f.querySelectorAll("input[name=help]:checked")].map((i) => i.value);
+    const price = (f.querySelector("input[name=price]:checked") || {}).value || "";
+    const m = document.getElementById("ask-msg");
+    if (!help.length && !price) { m.textContent = "Pick at least one, or skip. You're already on the list."; return; }
+    try {
+      await send({ type: "answers", ref, help, price });
+      f.querySelector("button").hidden = true;
+      m.textContent = "Thank you. That really helps.";
+    } catch {
+      m.textContent = "Couldn't send that. You're still on the list.";
+    }
+  });
+}
+</script>
+</body>
+</html>
