@@ -100,7 +100,8 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
       chat: [["h","Morning. How did you sleep?"],["me","Up twice again, around 3."],
              ["h","That's the third time this week, each after a late coffee. Want to try stopping at noon and see?"]],
       chip: ["Noted","Restless nights: 3 this week"],
-      notif: "Morning. How did you sleep last night?"
+      notif: "Morning. How did you sleep last night?",
+      frame: { feed: ["cover","48% 20%"], square: ["cover","48% 20%"], story: ["cover","47% 30%"] }
     },
     heard: {
       title: "Walk into every appointment prepared.",
@@ -108,7 +109,8 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
       chat: [["me","Can you get my notes ready for Dr. Patel on Monday?"],
              ["h","Done. Here's a one-page summary of the last eight weeks, plus the questions you wanted to ask."]],
       chip: ["Visit summary ready","Sleep, energy, cycle changes and your 3 questions, on one page"],
-      notif: "Your visit summary for Monday is ready, with the 3 questions you wanted to ask."
+      notif: "Your visit summary for Monday is ready, with the 3 questions you wanted to ask.",
+      frame: { feed: ["150%","56% 100%"], square: ["150%","56% 83%"], story: ["190%","55% 100%"] }
     },
     journey: {
       title: "Through every stage of midlife, together.",
@@ -120,7 +122,8 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
                ["One idea to try","Dinner by 7 on weeknights, and we'll see what changes."]]}],
              ["me","This is so helpful. Same time next week?"]],
       chip: null,
-      notif: "Morning. Your week is ready: what's common at this stage, and one idea to try."
+      notif: "Morning. Your week is ready: what's common at this stage, and one idea to try.",
+      frame: { feed: ["150%","49% 100%"], square: ["150%","49% 86%"], story: ["200%","49% 100%"] }
     }
   };
 
@@ -182,6 +185,8 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
       const d = document.createElement("div");
       d.className = "photo";
       d.style.backgroundImage = `url(${img.src})`;
+      const fr = ad.frame && ad.frame[format];
+      if (fr) { d.style.backgroundSize = fr[0]; d.style.backgroundPosition = fr[1]; }
       const f = document.createElement("div");
       f.className = "fade";
       el.prepend(d, f);
