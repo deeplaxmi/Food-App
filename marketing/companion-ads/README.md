@@ -30,3 +30,13 @@ node marketing/companion-ads/render.js stills   # stills only
 ```
 
 Needs Playwright with Chromium and ffmpeg.
+
+## Adding photos of people
+
+Put a photo at `photos/<angle>.jpg` (`sleep.jpg`, `heard.jpg`, `journey.jpg`) and re-run the render. The
+person fills the top of the ad, and the chat shortens to one exchange so they stay visible. Without a photo,
+the ad renders as before.
+
+Good photos are portrait (taller than wide), at least 1200 px wide, with the person's face in the upper
+half. Use only photos licensed for advertising, and never caption a stock or AI-generated person as a
+real customer.
