@@ -34,7 +34,8 @@ Needs Playwright with Chromium and ffmpeg.
 ## Adding photos of people
 
 Put a photo at `photos/<angle>.jpg` (`sleep.jpg`, `heard.jpg`, `journey.jpg`) and re-run the render. The
-person fills the top of the ad, and the chat shortens to one exchange so they stay visible. Without a photo,
+person fills the whole ad, with one small message from Hearth floating over it like a phone notification,
+and the headline and button at the bottom over a soft fade. In videos the photo slowly zooms in. Without a photo,
 the ad renders as before.
 
 Good photos are portrait (taller than wide), at least 1200 px wide, with the person's face in the upper

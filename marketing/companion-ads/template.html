@@ -43,15 +43,24 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
 .square .week p{font-size:19px;margin-top:7px}.square .week p b{font-size:15px}
 .story .week{padding:28px 30px}.story .wk b{font-size:40px}.story .wk span{font-size:26px}
 .story .week p{font-size:31px;margin-top:16px}.story .week p b{font-size:24px}
-/* with a photo: the person fills the top of the ad, the chat sits over a plum fade below */
-.photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 20%}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(58,29,56,.55) 0,rgba(58,29,56,.05) 26%,rgba(58,29,56,0) 40%,rgba(58,29,56,.88) 58%,#3a1d38 70%)}
-.ad>*:not(.photo){position:relative;z-index:1}
-.has-photo h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.ad.has-photo .chat{margin:auto 0 40px}
-.ad.has-photo.square .chat{margin:auto 0 24px}
-.has-photo .foot{margin-top:0}
-.has-photo.feed .b{font-size:32px}.has-photo.story .b{font-size:36px}
+/* with a photo: the person leads. Full-bleed photo, one floating message, headline and button at the foot */
+.photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 25%;animation:zoom 9s linear both}
+@keyframes zoom{to{transform:scale(1.07)}}
+.fade{position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,rgba(58,29,56,0) 42%,rgba(58,29,56,.7) 64%,#3a1d38 84%)}
+.ad>*:not(.photo):not(.fade){position:relative;z-index:1}
+.ad.has-photo{justify-content:flex-end;padding-top:0}
+.notif{align-self:flex-start;display:flex;gap:18px;align-items:flex-start;background:rgba(255,246,242,.95);color:#241622;
+  border-radius:30px;padding:22px 28px 24px 22px;max-width:660px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);margin-bottom:44px}
+.notif .who{display:flex;justify-content:space-between;gap:24px;font-size:22px;color:#8a7380}
+.notif .who b{color:#241622;font-weight:600}
+.notif p{font-size:30px;line-height:1.3;margin-top:4px}
+.has-photo h1{font-size:72px}
+.has-photo.story h1{font-size:80px}
+.has-photo.square h1{font-size:56px}
+.has-photo.square .notif{margin-bottom:28px;padding:16px 22px 18px 16px;max-width:560px}
+.has-photo.square .notif p{font-size:25px}.has-photo.square .notif .who{font-size:19px}
+.has-photo .foot{margin-top:30px}
+.has-photo.square .foot{margin-top:20px}
 .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{display:flex;align-items:center;gap:16px;font-family:Fraunces,Georgia,serif;font-size:48px}
 .square .logo{font-size:40px}
@@ -91,7 +100,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
       chat: [["h","Morning. How did you sleep?"],["me","Up twice again, around 3."],
              ["h","That's the third time this week, each after a late coffee. Want to try stopping at noon and see?"]],
       chip: ["Noted","Restless nights: 3 this week"],
-      short: [["h","Morning. How did you sleep?"],["me","Up twice again, around 3."]]
+      notif: "Morning. How did you sleep last night?"
     },
     heard: {
       title: "Walk into every appointment prepared.",
@@ -99,7 +108,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
       chat: [["me","Can you get my notes ready for Dr. Patel on Monday?"],
              ["h","Done. Here's a one-page summary of the last eight weeks, plus the questions you wanted to ask."]],
       chip: ["Visit summary ready","Sleep, energy, cycle changes and your 3 questions, on one page"],
-      short: [["me","Can you get my notes ready for Dr. Patel?"]]
+      notif: "Your visit summary for Monday is ready, with the 3 questions you wanted to ask."
     },
     journey: {
       title: "Through every stage of midlife, together.",
@@ -111,8 +120,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
                ["One idea to try","Dinner by 7 on weeknights, and we'll see what changes."]]}],
              ["me","This is so helpful. Same time next week?"]],
       chip: null,
-      short: [["h","Morning. Your week is ready."]],
-      shortChip: ["Your week","What's common at this stage, what your check-ins show, and one idea to try"]
+      notif: "Morning. Your week is ready: what's common at this stage, and one idea to try."
     }
   };
 
@@ -121,11 +129,24 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
   const el = document.getElementById("ad");
   el.className = "ad " + (format || "feed");
 
-  function build(withPhoto) {
-  const chatLines = withPhoto && ad.short ? ad.short : ad.chat;
-  const chip = withPhoto && ad.shortChip ? ad.shortChip : ad.chip;
+  function buildPhoto() {
+    const big = format === "square" ? 44 : 56;
+    el.innerHTML = `
+    <div class="notif a" style="animation-delay:1.2s">${ICON("#3a1d38","#ffb07c",big)}
+      <div><div class="who"><b>Hearth</b><span>now</span></div><p>${ad.notif}</p></div></div>
+    <h1 class="a" style="animation-delay:2.4s">${ad.title}</h1>
+    <div class="foot a" style="animation-delay:3.4s">
+      <div class="logo">${ICON("#ffb07c","#3a1d38",format==="square"?52:64)}Hearth</div>
+      <div class="cta pulse" style="animation-delay:3.8s,4.4s">Join the waitlist</div>
+    </div>
+    <p class="note a" style="animation-delay:3.4s">Now building. A wellness companion, not medical advice.</p>`;
+  }
+
+  function build() {
+  const chatLines = ad.chat;
+  const chip = ad.chip;
   // Start times in seconds, for a 9 second video.
-  let t = withPhoto ? 1.4 : 1.0;
+  let t = 1.0;
   const bubbles = chatLines.map(([who, text]) => {
     if (who === "card") {
       const html = `<div class="week a" style="animation-delay:${t}s"><div class="wk"><b>${text.title}</b><span>${text.stage}</span></div>` +
@@ -157,15 +178,17 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
   const photo = new Promise((done) => {
     const img = new Image();
     img.onload = () => {
-      build(true);
+      buildPhoto();
       const d = document.createElement("div");
       d.className = "photo";
       d.style.backgroundImage = `url(${img.src})`;
-      el.prepend(d);
+      const f = document.createElement("div");
+      f.className = "fade";
+      el.prepend(d, f);
       el.classList.add("has-photo");
       done();
     };
-    img.onerror = () => { build(false); done(); };
+    img.onerror = () => { build(); done(); };
     img.src = `photos/${angle}.jpg`;
   });
   window.adReady = Promise.all([document.fonts.ready, photo]).then(() => true);
