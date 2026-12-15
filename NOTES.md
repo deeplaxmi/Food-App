@@ -193,5 +193,11 @@ https://claude.ai/artifact/MkqHEUE2cW1aaDBBsFAakC
   queries for conversion by ad source, features wanted and price.
 - **Ad links:** add `utm_source`, `utm_campaign` and `v` (page variant) to the
   URL, e.g. `/companion?utm_source=meta&utm_campaign=sleep&v=a`.
+- **Privacy notice:** `public/companion/privacy.html`, served at
+  `/companion/privacy`. It has three highlighted blanks (business name,
+  contact email, postal address) that must be filled before ads run. It
+  promises no cookies, pixels or ad trackers: adding a Meta Pixel later means
+  rewriting it first.
+- **Test plan:** https://claude.ai/artifact/LVxLd8F5aCGqf7rs5b5Rff
 - **Guard rails:** a wellness companion, never medical advice. The page says
   so, and nothing on it claims to treat symptoms.
