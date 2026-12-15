@@ -8,7 +8,7 @@ Three angles, each in three still sizes and two 9-second videos:
 | --- | --- |
 | `sleep` | Midlife sleep, finally making sense. |
 | `heard` | Walk into every appointment prepared. |
-| `checkin` | The app that checks in first. |
+| `journey` | Through every stage of midlife, together. |
 
 | Size | Pixels | Use in Meta Ads Manager |
 | --- | --- | --- |

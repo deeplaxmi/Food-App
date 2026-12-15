@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearth: a companion for perimenopause and menopause</title>
-<meta name="claude:search" content="A landing page with a waitlist sign-up for Hearth, a proposed companion app for perimenopause and menopause that checks in by message, notices patterns, prepares a summary for doctor visits and suggests recipes. It shows a phone-style chat mock-up, a feature list, a plain statement of what the app will not do, and an email sign-up form with two optional follow-up questions. Similar to a startup's coming-soon or fake-door test page.">
+<meta name="claude:search" content="A landing page with a waitlist sign-up for Hearth, a proposed companion app that goes through perimenopause and menopause with you, stage by stage, like a pregnancy week-by-week app. It checks in by message, notices patterns, prepares a summary for doctor visits and suggests recipes. It shows a phone-style chat mock-up, a row of journey stages, a feature list, a plain statement of what the app will not do, and an email sign-up form with two optional follow-up questions. Similar to a startup's coming-soon or fake-door test page.">
 <meta name="description" content="Hearth checks in with you, listens, and helps you see your own patterns through perimenopause and menopause. Join the waitlist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,19 @@ section{padding:80px 0}
 :root[data-theme=dark] .feat{border-top-color:var(--apricot)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat{border-top-color:var(--apricot)}}
 .feat p{color:var(--muted)}
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.stages li{position:relative;padding:44px 18px 0 0}
+.stages li::before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:var(--line)}
+.stages li:last-child::before{right:auto;width:28px}
+.stages li::after{content:"";position:absolute;top:4px;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--plum)}
+:root[data-theme=dark] .stages li::after{border-color:var(--apricot)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stages li::after{border-color:var(--apricot)}}
+.stages h3{font-size:20px;margin-bottom:8px}
+.stages p{font-size:15px;color:var(--muted);margin-bottom:10px}
+.stages .us{color:var(--ink);font-size:15px}
+.stages .us b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.path{margin-top:32px;color:var(--muted);font-size:15px;max-width:46em}
+@media(max-width:860px){.stages{grid-template-columns:minmax(0,1fr)}.stages li{padding:0 0 28px 44px}.stages li::before{top:0;bottom:0;left:9px;right:auto;width:3px;height:auto}.stages li:last-child::before{display:none}.stages li::after{top:2px}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:start}
 .big{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,6vw,64px);line-height:1;color:var(--plum)}
 :root[data-theme=dark] .big{color:var(--apricot)}
@@ -110,7 +123,7 @@ form.join[hidden]{display:none}
     <div class="hero">
       <div>
         <span class="badge">Now building · join the waitlist</span>
-        <h1>A companion for perimenopause that checks in on you.</h1>
+        <h1>A companion for every stage of perimenopause and menopause.</h1>
         <p class="lead">Hearth sends you a short message, listens to how you're really doing, and helps you see your own patterns. Then it helps you walk into your doctor's office prepared.</p>
         <form class="join" data-place="hero" novalidate>
           <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
@@ -155,6 +168,21 @@ form.join[hidden]{display:none}
 
 <section class="blush">
   <div class="wrap">
+    <h2>With you at every stage.</h2>
+    <p class="intro">Like an app that follows a pregnancy week by week, Hearth goes through midlife with you. There's no countdown here: it follows your own pattern and meets you wherever you are.</p>
+    <ol class="stages">
+      <li><h3>First changes</h3><p>Sleep, mood or energy start to feel different, often while periods are still regular.</p><p class="us"><b>Hearth's part</b>Explains what's common and starts your record, in your own words.</p></li>
+      <li><h3>Cycles shifting</h3><p>Periods start arriving earlier or later than they used to.</p><p class="us"><b>Hearth's part</b>Tracks the pattern and describes it in plain language.</p></li>
+      <li><h3>Longer gaps</h3><p>Months can pass between periods, and other changes may come and go.</p><p class="us"><b>Hearth's part</b>Keeps your doctor summary current and helps you prepare questions.</p></li>
+      <li><h3>A year without periods</h3><p>Twelve months without a period is the milestone that marks menopause.</p><p class="us"><b>Hearth's part</b>Marks the milestone and looks back at how far you've come.</p></li>
+      <li><h3>Life after</h3><p>Some changes settle down; others carry on for a while.</p><p class="us"><b>Hearth's part</b>Keeps checking in, at whatever pace you choose.</p></li>
+    </ol>
+    <p class="path">Everyone's path is different. Some stages pass in months, others take years, and not everyone notices every one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <h2>You shouldn't have to figure this out alone.</h2>
     <div class="facts">
       <div>
@@ -171,7 +199,7 @@ form.join[hidden]{display:none}
   </div>
 </section>
 
-<section>
+<section class="blush">
   <div class="wrap not">
     <div>
       <h2>A companion, not a doctor.</h2>
@@ -186,7 +214,7 @@ form.join[hidden]{display:none}
   </div>
 </section>
 
-<section class="blush faq">
+<section class="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <details><summary>When will Hearth be available?</summary><p>We're building it now. People on the waitlist get early access first, and we'll email you when it's ready.</p></details>
