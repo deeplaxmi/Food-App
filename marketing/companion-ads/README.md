@@ -9,6 +9,7 @@ Three angles, each in three still sizes and two 9-second videos:
 | `sleep` | Midlife sleep, finally making sense. |
 | `heard` | Walk into every appointment prepared. |
 | `journey` | Through every stage of midlife, together. |
+| `beach` | Same words as `journey`, with a mood photo instead of a face, to compare the two |
 
 | Size | Pixels | Use in Meta Ads Manager |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ Needs Playwright with Chromium and ffmpeg.
 
 ## Adding photos of people
 
-Put a photo at `photos/<angle>.jpg` (`sleep.jpg`, `heard.jpg`, `journey.jpg`) and re-run the render. The
+Put a photo at `photos/<angle>.jpg` (`sleep.jpg`, `heard.jpg`, `journey.jpg`, `beach.jpg`) and re-run the render. The
 person fills the whole ad, with one small message from Hearth floating over it like a phone notification,
 and the headline and button at the bottom over a soft fade. In videos the photo slowly zooms in. Without a photo,
 the ad renders as before.

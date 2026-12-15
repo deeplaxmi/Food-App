@@ -10,7 +10,7 @@ const os = require("node:os");
 
 const DIR = __dirname;
 const TEMPLATE = "file://" + path.join(DIR, "template.html");
-const ANGLES = ["sleep", "heard", "journey"];
+const ANGLES = ["sleep", "heard", "journey", "beach"];
 const SIZES = { feed: [1080, 1350], story: [1080, 1920], square: [1080, 1080] };
 const VIDEO_FORMATS = ["feed", "story"];
 const FPS = 30;

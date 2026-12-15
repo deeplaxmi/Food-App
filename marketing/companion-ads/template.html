@@ -123,9 +123,12 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height
              ["me","This is so helpful. Same time next week?"]],
       chip: null,
       notif: "Morning. Your week is ready: what's common at this stage, and one idea to try.",
-      frame: { feed: ["150%","49% 100%"], square: ["150%","49% 86%"], story: ["200%","49% 100%"] }
+      frame: { feed: ["150%","60% 82%"], square: ["150%","60% 58%"], story: ["150%","60% 100%"] }
     }
   };
+  // same words as journey with a different photo, to test a face against a mood
+  ADS.beach = { ...ADS.journey,
+    frame: { feed: ["cover","50% 100%"], square: ["cover","50% 100%"], story: ["cover","53% 100%"] } };
 
   const [angle, format] = (location.hash.slice(1) || "sleep-feed").split("-");
   const ad = ADS[angle] || ADS.sleep;
