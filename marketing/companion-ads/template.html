@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hearth ad template</title>
+<!-- Renders one ad. URL hash picks it: #<angle>-<format>, e.g. #sleep-story.
+     angle: sleep | heard | checkin    format: feed (1080x1350) | story (1080x1920) | square (1080x1080)
+     render.js screenshots it as a still, or steps the animations frame by frame for video. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--plum:#3a1d38;--plum2:#4d2849;--blush:#f8e4dc;--apricot:#ffb07c;--cream:#fff6f2}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;overflow:hidden;background:var(--plum)}
+body{font-family:Inter,sans-serif;color:#fff}
+.ad{position:relative;width:1080px;display:flex;flex-direction:column;padding:84px 80px 72px;overflow:hidden;
+  background:radial-gradient(900px 700px at 85% 10%,#57304f 0,transparent 60%),var(--plum)}
+.feed{height:1350px}.story{height:1920px;padding-top:200px;padding-bottom:220px}.square{height:1080px;padding:64px 72px 56px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:84px;line-height:1.04;letter-spacing:-.5px;max-width:900px}
+.square h1{font-size:64px}
+.story h1{font-size:96px}
+.chat{margin-top:56px;background:var(--cream);border-radius:48px;padding:36px 32px;display:flex;flex-direction:column;gap:18px;color:#241622;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.square .chat{margin-top:36px;padding:26px 24px;gap:12px;border-radius:36px}
+.story .chat{margin-top:80px}
+.head{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:2px solid #f0dcd5}
+.head b{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:600}
+.head span{display:block;font-size:24px;color:#8a7380}
+.square .head{padding-bottom:10px}.square .head b{font-size:28px}.square .head span{font-size:20px}
+.b{max-width:82%;padding:20px 26px;border-radius:32px;font-size:34px;line-height:1.35}
+.square .b{font-size:27px;padding:14px 20px;border-radius:26px}
+.h{background:var(--plum);color:#fff;border-bottom-left-radius:10px}
+.me{background:#ffd9c2;align-self:flex-end;border-bottom-right-radius:10px}
+.chip{align-self:flex-start;background:#fff;border:2px solid #ecd3c9;border-radius:22px;padding:18px 22px;font-size:28px;max-width:88%;line-height:1.35}
+.chip b{display:block;font-size:24px;color:#8a4a2a;margin-bottom:4px}
+.square .chip{font-size:22px;padding:12px 16px}.square .chip b{font-size:19px}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:16px;font-family:Fraunces,Georgia,serif;font-size:48px}
+.square .logo{font-size:40px}
+.cta{background:var(--apricot);color:#3a1708;font-weight:600;font-size:32px;border-radius:999px;padding:22px 36px}
+.square .cta{font-size:26px;padding:16px 28px}
+/* stories: bigger type, and kept out of the top ~14% and bottom ~20% that Instagram covers */
+.ad>*{flex-shrink:0}
+.story{padding:250px 72px 350px}
+.story h1{font-size:92px}
+.story .chat{margin:56px 0 auto;padding:40px 34px;gap:22px}
+.story .head b{font-size:40px}.story .head span{font-size:28px}
+.story .b{font-size:38px;padding:22px 28px}
+.story .chip{font-size:31px;padding:20px 24px}.story .chip b{font-size:26px}
+.feed .b{font-size:36px}
+.feed .chat{margin-top:64px}
+.note{margin-top:22px;font-size:22px;color:var(--blush);opacity:.8}
+.square .note{margin-top:14px;font-size:18px}
+/* animation: every element runs once; render.js scrubs time for video, jumps to the end for stills */
+.a{animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.pulse{animation:in .6s both,pulse 1.4s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<div class="ad" id="ad"></div>
+<script>
+{
+  const ICON = (bg, fg, s) => `<svg width="${s}" height="${s}" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="${bg}"/><path d="M16 7c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C10 13.5 13 11 16 7z" fill="${fg}"/></svg>`;
+
+  // Copy follows Meta's personal-attributes rule: the headline describes Hearth,
+  // never the viewer. The chat shows one person's own messages.
+  const ADS = {
+    sleep: {
+      title: "Midlife sleep, finally making sense.",
+      time: "Tuesday, 7:42 am",
+      chat: [["h","Morning. How did you sleep?"],["me","Up twice again, around 3."],
+             ["h","That's the third time this week, each after a late coffee. Want to try stopping at noon and see?"]],
+      chip: ["Noted","Restless nights: 3 this week"]
+    },
+    heard: {
+      title: "Walk into every appointment prepared.",
+      time: "Thursday, 6:15 pm",
+      chat: [["me","Can you get my notes ready for Dr. Patel on Monday?"],
+             ["h","Done. Here's a one-page summary of the last eight weeks, plus the questions you wanted to ask."]],
+      chip: ["Visit summary ready","Sleep, energy, cycle changes and your 3 questions, on one page"]
+    },
+    checkin: {
+      title: "The app that checks in first.",
+      time: "Wednesday, 8:05 am",
+      chat: [["h","Hi. How's this week going?"],["me","Honestly? Foggy and tired."],
+             ["h","That's two foggy weeks in a row, and both were your busiest. Want lighter check-ins for now?"]],
+      chip: ["Pattern spotted","Foggy days line up with busy weeks"]
+    }
+  };
+
+  const [angle, format] = (location.hash.slice(1) || "sleep-feed").split("-");
+  const ad = ADS[angle] || ADS.sleep;
+  const el = document.getElementById("ad");
+  el.className = "ad " + (format || "feed");
+
+  // Start times in seconds, for a 9 second video.
+  let t = 1.0;
+  const bubbles = ad.chat.map(([who, text]) => {
+    const html = `<div class="b ${who} a" style="animation-delay:${t}s">${text}</div>`;
+    t += who === "h" ? 1.6 : 1.3;
+    return html;
+  }).join("");
+  const chipAt = t + 0.2;
+
+  el.innerHTML = `
+    <h1 class="a" style="animation-delay:.1s">${ad.title}</h1>
+    <div class="chat a" style="animation-delay:.5s">
+      <div class="head">${ICON("#3a1d38","#ffb07c",format==="square"?44:56)}<div><b>Hearth</b><span>${ad.time}</span></div></div>
+      ${bubbles}
+      <div class="chip a" style="animation-delay:${chipAt}s"><b>${ad.chip[0]}</b>${ad.chip[1]}</div>
+    </div>
+    <div class="foot a" style="animation-delay:${chipAt + 0.8}s">
+      <div class="logo">${ICON("#ffb07c","#3a1d38",format==="square"?52:64)}Hearth</div>
+      <div class="cta pulse" style="animation-delay:${chipAt + 1.2}s,${chipAt + 1.8}s">Join the waitlist</div>
+    </div>
+    <p class="note a" style="animation-delay:${chipAt + 0.8}s">Now building. A wellness companion, not medical advice.</p>`;
+
+  window.adReady = document.fonts.ready.then(() => true);
+}
+</script>
+</body>
+</html>

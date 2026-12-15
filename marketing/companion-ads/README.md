@@ -1,0 +1,32 @@
+# Hearth ad creatives
+
+Ads for the US front-door test (plan: https://claude.ai/artifact/LVxLd8F5aCGqf7rs5b5Rff).
+
+Three angles, each in three still sizes and two 9-second videos:
+
+| Angle | Headline |
+| --- | --- |
+| `sleep` | Midlife sleep, finally making sense. |
+| `heard` | Walk into every appointment prepared. |
+| `checkin` | The app that checks in first. |
+
+| Size | Pixels | Use in Meta Ads Manager |
+| --- | --- | --- |
+| `feed` | 1080 x 1350 (4:5) | Facebook and Instagram feeds |
+| `square` | 1080 x 1080 (1:1) | Feeds, right column, Marketplace |
+| `story` | 1080 x 1920 (9:16) | Stories and Reels |
+
+Upload the feed and story versions of the same angle to one ad, so Meta shows the right shape in each placement.
+
+The copy follows Meta's personal-attributes rule: headlines describe Hearth, never the viewer.
+
+## Changing them
+
+Edit the copy in `template.html` (the `ADS` object), then run:
+
+```
+node marketing/companion-ads/render.js          # stills and videos (about 2 minutes)
+node marketing/companion-ads/render.js stills   # stills only
+```
+
+Needs Playwright with Chromium and ffmpeg.
