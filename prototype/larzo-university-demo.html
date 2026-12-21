@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larzo university companion</title>
+<meta name="claude:search" content="An interactive prototype of a university companion that works over text message, for a fictional university, with an optional separate personal account. Switch between parent, student and university administrator views: tap replies in simulated text conversations, watch reminders and memories appear, and explore an illustrative engagement dashboard with filters and campaign settings. Includes an automated 90-second presentation mode with play, pause and restart, like a pitch video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident product pitch: bold, modern, warm; every claim labelled as built or proposed
+   IDEA a university-branded text line people already use, with Larzo underneath
+   PICTURE the phone conversation itself, large, with what Larzo remembers and does beside it; a real dashboard for the university
+   COLOUR white ground, Larzo blue #1d5fe0 leads, sun #ffc533 marks memory, coral for parents in charts, Alder Point teal only on the school's own marks
+   TYPE Plus Jakarta Sans 800 for titles, 400-600 for text; Georgia for the Larzo wordmark and the school name
+   LAYOUT blue tab band; timeline of milestones; phone left and panels right, stacking to title, phone, panels on phones; present mode is a 16:9 stage */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0e1525,#eef2fb);--soft:light-dark(#525d75,#a9b3c9);--line:light-dark(#e3e7f0,#26304a);
+  --card:light-dark(#f5f7fc,#131a2e);--blue:#1d5fe0;--blue-ink:light-dark(#1d5fe0,#86abff);--blue-soft:light-dark(#e8efff,#17244a);
+  --sun:#ffc533;--sun-soft:light-dark(#fff3cc,#3b300e);--sun-ink:light-dark(#7a5500,#ffd76a);--coral:#f26b3a;
+  --teal:#0f5b52;--copper:#c8702a;--in:light-dark(#eef1f7,#1d2640);--ok:light-dark(#11734a,#62d49c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wm{font-family:Georgia,"Times New Roman",serif;font-weight:800;color:var(--blue-ink);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:5px}
+.wm svg{width:1em;height:1em}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Header */
+.top{padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.school{display:flex;align-items:center;gap:12px}
+.school svg{width:46px;height:46px;flex:none}
+.school b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.school span{font-family:Georgia,serif;font-size:14px;color:var(--soft)}
+.pow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.pow .wm{color:#1d5fe0;font-size:18px}
+:root[data-theme=dark] .pow{color:#525d75}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pow{color:#525d75}}
+.band{background:var(--blue);color:#fff}
+.band .in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-block:10px}
+.tab{color:#fff;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px}
+.tab:hover{background:rgba(255,255,255,.14)}
+.tab[aria-current=page]{background:#fff;color:#1d5fe0}
+.tab.present{margin-left:auto;background:var(--sun);color:#1a1300;gap:8px}
+.tab.present svg{width:14px;height:14px}
+main{padding-top:clamp(22px,3.5vw,40px);padding-bottom:40px}
+.view[hidden]{display:none}
+.lede{color:var(--soft);max-width:66ch;margin-top:10px;font-size:17px}
+.demo{display:inline-block;font-size:13px;font-weight:700;color:var(--sun-ink);background:var(--sun-soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+
+/* Milestone timeline */
+.tl{list-style:none;margin:22px 0 22px;padding:0 0 6px;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;position:relative}
+.tl li{flex:1 0 128px;scroll-snap-align:start;position:relative}
+.tl li::before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:var(--line)}
+.tl li:first-child::before{left:50%}
+.tl li:last-child::before{right:50%}
+.tlb{position:relative;width:100%;background:none;border:0;color:var(--ink);display:grid;justify-items:center;gap:2px;padding:6px 6px 8px;min-height:44px}
+.tlb::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--line);margin-bottom:6px;position:relative;z-index:1;transition:transform .2s}
+.tlb .tm{font-size:13px;color:var(--soft);font-weight:600}
+.tlb .tn{font-weight:700;font-size:15px;text-align:center;line-height:1.2}
+.tlb.done::before{border-color:var(--blue);background:var(--blue)}
+.tlb.on::before{border-color:var(--blue);background:var(--sun);transform:scale(1.25)}
+.tlb.on .tn{color:var(--blue-ink)}
+
+/* Stage */
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{width:100%;max-width:350px;margin:0 auto;background:#0e1525;border-radius:48px;padding:10px;box-shadow:0 30px 60px -34px rgba(14,21,37,.6)}
+.screen{background:var(--bg);border-radius:39px;aspect-ratio:9/19;height:auto;display:flex;flex-direction:column;overflow:hidden}
+.pbar{display:grid;justify-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--line);gap:1px}
+.pbar::before{content:"";width:84px;height:24px;border-radius:12px;background:#0e1525;margin-bottom:8px}
+.pbar svg{width:38px;height:38px}
+.pbar .lzi{color:#1d5fe0;width:34px;height:34px;margin:2px 0}
+.pbar b{font-size:15px;margin-top:3px}
+.pbar small{font-size:12px;color:var(--soft)}
+.pbar small i{font-style:normal;font-family:Georgia,serif;font-weight:800;color:var(--blue-ink)}
+.thread>*{flex-shrink:0}
+.thread{flex:1;overflow-y:auto;padding:12px 12px 14px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth}
+.day{align-self:center;font-size:12px;color:var(--soft);font-weight:700;padding:6px 0 2px;text-align:center}
+.gap{align-self:stretch;text-align:center;font-size:12px;font-weight:700;color:var(--sun-ink);background:var(--sun-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
+.msg{max-width:84%;padding:8px 13px;border-radius:19px;font-size:15px;line-height:1.38;animation:pop .28s ease-out;white-space:pre-line}
+.msg.i{align-self:flex-start;background:var(--in);border-bottom-left-radius:6px}
+.msg.o{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.lnk{align-self:flex-start;max-width:84%;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:pop .28s ease-out;background:var(--bg)}
+.lnk div{padding:8px 12px}
+.lnk b{display:block;font-size:14px}
+.lnk span{font-size:12px;color:var(--soft)}
+.lnk .lh{background:var(--blue-soft);color:var(--blue-ink);font-weight:700;font-size:12px;padding:6px 12px}
+.lnk.off .lh{background:color-mix(in srgb,var(--teal) 16%,var(--bg));color:light-dark(#0f5b52,#7fd1c3)}
+.typing{align-self:flex-start;background:var(--in);border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);opacity:.45;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes blink{50%{opacity:1}}
+.chips{border-top:1px solid var(--line);padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;min-height:62px;align-items:center}
+.chips .hint{font-size:13px;color:var(--soft);margin-right:auto}
+.chip{border:1.5px solid var(--blue);color:var(--blue-ink);background:var(--bg);border-radius:18px;padding:7px 13px;font-size:14px;font-weight:600;text-align:left;min-height:40px;max-width:100%}
+.chip:hover,.chip.pick{background:var(--blue);color:#fff}
+
+.side{display:grid;gap:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1.5px solid var(--blue);background:var(--bg);color:var(--blue-ink);border-radius:12px;min-height:44px;padding:9px 16px;font-weight:700}
+.btn.pri{background:var(--blue);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+.when{font-size:14px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:1060px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 18px}
+.card h3{margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font-weight:600;font-size:13px;color:var(--soft)}
+.card.wide{grid-column:1/-1}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp div{border-radius:12px;padding:12px 14px;font-size:15px}
+.cmp .old{background:var(--bg);border:1px dashed var(--line);color:var(--soft)}
+.cmp .new{background:var(--blue);color:#fff}
+.cmp b{display:block;font-size:13px;margin-bottom:2px}
+.built{display:grid;gap:6px;font-size:14px}
+.built p{display:flex;gap:8px;align-items:baseline}
+.pill{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.b{background:var(--blue);color:#fff}
+.pill.p{background:var(--sun);color:#1a1300}
+.pill.i{background:var(--sun-soft);color:var(--sun-ink)}
+.mem,.rem{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mem li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;animation:pop .3s}
+.mem li .k{font-size:12px;color:var(--soft);display:block}
+.mem li .st{margin-left:auto;flex:none}
+.mem li.recalled{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun-soft)}
+.rem li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;animation:pop .3s}
+.rem li svg{width:18px;height:18px;grid-row:span 2;margin-top:2px;color:var(--blue-ink)}
+.rem li b{font-size:13px;color:var(--blue-ink)}
+.empty{font-size:14px;color:var(--soft)}
+.pg ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pg label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.pg input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:#1d5fe0;flex:none}
+.pg label span small{display:block;color:var(--soft);font-size:13px}
+.pg input:checked+span{text-decoration:line-through;color:var(--soft)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border:0}
+.ev small{display:block;color:var(--soft);font-size:13px}
+.sv{border:1.5px solid var(--blue);background:var(--bg);color:var(--blue-ink);border-radius:10px;padding:6px 12px;font-weight:700;min-height:40px;font-size:14px}
+.sv[aria-pressed=true]{background:var(--blue);color:#fff}
+.pgsrc{font-size:13px;color:var(--soft);margin-top:8px}
+
+/* University dashboard */
+.uhead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+select,input[type=date]{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.kpi .kl{font-size:13px;color:var(--soft);font-weight:600;line-height:1.3}
+.kpi .kv{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .ks{font-size:13px;color:var(--soft)}
+.kpi.hi{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpi.hi .kl,.kpi.hi .ks{color:#dbe6ff}
+.sup{font-size:15px;font-weight:700;color:var(--sun-ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;fill:var(--soft);font-size:12px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.readout{font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:9px}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.br .tr{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.br .fl{display:block;height:100%;border-radius:7px;background:var(--blue);transition:width .5s}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.pair{display:grid;gap:12px}
+.pair .pl{font-size:14px;font-weight:700;margin-bottom:4px}
+.pair .br{grid-template-columns:5em minmax(0,1fr) 3.5em}
+.fl.par{background:var(--coral)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--blue-soft)}
+.cfg{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.cfg{grid-template-columns:minmax(0,1fr)}}
+.clist{display:grid;gap:6px;align-content:start}
+.cbtn{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;min-height:44px;font-weight:600}
+.cbtn small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.cbtn[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
+.form .full{grid-column:1/-1}
+.form label.f{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:36px;color:var(--ink);font-weight:500}
+.checks input{width:20px;height:20px;accent-color:#1d5fe0}
+input[type=range]{width:100%;accent-color:#1d5fe0;min-height:32px}
+.sends{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sends li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.pers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:1000px){.pers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pers{grid-template-columns:minmax(0,1fr)}}
+.pc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px;align-content:start}
+.pc b{font-size:15px}
+.pc .k{font-size:13px;color:var(--soft)}
+.pc .msg{max-width:100%;animation:none}
+.pc .none{font-size:14px;color:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+.ann{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:12px 14px;font-size:15px}
+.ann small{display:block;font-size:12px;font-weight:700;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
+.ticks li{display:flex;gap:9px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ticks.no li::before{background:#c0392b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 6l6 6M12 6l-6 6' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Why section */
+.why{background:var(--card);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
+.why .in{display:grid;gap:26px}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.chs{grid-template-columns:minmax(0,1fr)}}
+.ch{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;display:grid;gap:10px;align-content:start}
+.ch h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ch p{margin:0;font-size:14px;color:var(--soft)}
+.chf{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:grid}
+.chf .top{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:12px;border-bottom:1px solid var(--line);color:var(--soft)}
+.chf .top i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.chf .url{flex:1;background:var(--card);border-radius:8px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chf .app{background:var(--teal);color:#fff;font-weight:700;justify-content:space-between;border:0}
+.chf .body{display:flex;flex-direction:column;gap:6px;padding:10px}
+.chf .msg{font-size:13px;animation:none;max-width:90%}
+.chf .site{padding:10px;display:grid;gap:5px}
+.chf .site b{font-size:13px}.chf .site span{height:7px;border-radius:4px;background:var(--line)}
+.chf .wdg{margin:0 10px 10px auto;width:86%;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);overflow:hidden;background:var(--bg)}
+.chf .wdg .wh{background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:6px 10px}
+.chf .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);font-size:11px;text-align:center;color:var(--soft)}
+.chf .tabs span{padding:7px 0}.chf .tabs .on{color:var(--teal);font-weight:800}
+.chnote{font-size:14px;color:var(--soft);margin-top:10px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.vs div{padding:16px 20px}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}.vt thead{display:none}.vt tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.vt td{border:0;padding:2px 0}.vt td:nth-child(3)::before{content:"Pilot test: ";font-weight:700;color:var(--ink)}}
+.vs .a{background:var(--bg)}
+.vs .b{background:var(--blue);color:#fff}
+.vs h3{margin-bottom:10px}
+.vs ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.vs .a li{color:var(--soft)}
+.bp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.bp{grid-template-columns:minmax(0,1fr)}}
+.bp>div{border-radius:18px;padding:18px 20px;border:1px solid var(--line);background:var(--bg)}
+.bp>div.prop{border:2px dashed var(--sun)}
+.bp h3{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.vision{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.2;max-width:30ch}
+footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:24px;font-size:14px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer strong{color:var(--ink)}
+
+/* Presentation mode */
+.pres{position:fixed;inset:0;z-index:50;background:#050b1f;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.pres[hidden]{display:none}
+.pwrap{position:relative;overflow:hidden}
+.pstage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:#fff;color:#0e1525;font-family:"Plus Jakarta Sans",-apple-system,sans-serif;color-scheme:light}
+.pctl{display:flex;align-items:center;gap:10px;padding:10px max(16px,2vw);background:#0b1430;color:#fff;flex-wrap:wrap}
+.pctl button,.pctl a{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.pctl button.pri{background:#1d5fe0;border-color:#1d5fe0;min-width:110px;justify-content:center}
+.pctl input{flex:1;min-width:120px;accent-color:#ffc533}
+.pctl .tc{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;color:#c9d6f5}
+.pctl .kb{font-size:13px;color:#8fa0c8}
+@media(max-width:700px){.pctl .kb{display:none}}
+.pres.idle .pctl{opacity:0;transition:opacity .6s}
+.pres.idle{cursor:none}
+.ps{position:absolute;inset:0;animation:fade .5s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ptop{position:absolute;left:80px;right:80px;top:34px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:#525d75}
+.ptop .wm{font-size:30px;color:#1d5fe0}
+.ptop .who{display:flex;gap:12px;align-items:center}
+.ptop .who b{background:#e8efff;color:#1d5fe0;border-radius:999px;padding:6px 16px;font-size:19px}
+.ptop .dd{background:#fff3cc;color:#7a5500;border-radius:8px;padding:5px 12px;font-size:17px;font-weight:700}
+.pphone{position:absolute;left:180px;top:100px;width:360px;height:770px;background:#0e1525;border-radius:58px;padding:11px;box-shadow:0 40px 70px -40px rgba(14,21,37,.7)}
+.pscr{background:#fff;border-radius:48px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.pscr .pbar{border-color:#e3e7f0;padding:16px}
+.pscr .pbar svg{width:46px;height:46px}
+.pscr .pbar b{font-size:19px}
+.pscr .pbar small{font-size:15px;color:#525d75}
+.pscr .pbar small i{color:#1d5fe0}
+.pth>*{flex-shrink:0}
+.pth{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:9px;padding:14px 14px 22px;overflow:hidden}
+.pm{display:none;max-width:86%;padding:10px 15px;border-radius:21px;font-size:19px;line-height:1.36}
+.pm.on{display:block;animation:pop .35s ease-out}
+.pm.i{align-self:flex-start;background:#eef1f7;color:#0e1525;border-bottom-left-radius:7px}
+.pm.o{align-self:flex-end;background:#1d5fe0;color:#fff;border-bottom-right-radius:7px}
+.pm.g{align-self:stretch;max-width:none;text-align:center;font-size:16px;font-weight:700;background:#fff3cc;color:#7a5500;border-radius:10px;padding:6px}
+.pm.l{align-self:flex-start;border:1px solid #e3e7f0;padding:0;overflow:hidden;background:#fff}
+.pm.l span{display:block;background:#e8efff;color:#1d5fe0;font-size:15px;font-weight:700;padding:7px 14px}
+.pm.l b{display:block;padding:10px 14px;font-size:18px}
+.pt{display:none;align-self:flex-start;background:#eef1f7;border-radius:20px;padding:15px 17px;gap:6px}
+.pt.on{display:flex}
+.pt i{width:10px;height:10px;border-radius:50%;background:#525d75;opacity:.45;animation:blink 1s infinite}
+.pt i:nth-child(2){animation-delay:.15s}.pt i:nth-child(3){animation-delay:.3s}
+.pcap{position:absolute;left:660px;right:90px;top:130px}
+.pcap .ml{font-size:24px;font-weight:800;color:#1d5fe0;margin-bottom:14px}
+.pcap h2{font-size:66px;line-height:1.04;letter-spacing:-.03em;font-weight:800;color:#0e1525}
+.pcap p{font-size:28px;line-height:1.35;color:#525d75;margin-top:18px;max-width:30ch}
+.ptags{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.ptags div{display:flex;gap:12px;align-items:center;font-size:21px;color:#0e1525}
+.ptags .pill{font-size:16px;padding:4px 12px}
+.pcards{position:absolute;left:660px;right:90px;bottom:150px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.pk{display:none;border-radius:18px;padding:14px 20px;font-size:20px;background:#f5f7fc;border:1px solid #e3e7f0;max-width:560px}
+.pk.on{display:block;animation:pop .4s ease-out}
+.pk small{display:block;font-size:15px;font-weight:800;margin-bottom:2px}
+.pk.mem small{color:#7a5500}.pk.mem{background:#fff3cc;border-color:#ffc533}
+.pk.rec{background:#ffc533;border-color:#ffc533}.pk.rec small{color:#3d2b00}
+.pk.rem small{color:#1d5fe0}.pk.rem{background:#e8efff;border-color:#c9d8ff}
+.pk.priv small{color:#11734a}.pk.priv{background:#e6f6ee;border-color:#b5e3cb}
+.pstrip{position:absolute;left:660px;right:90px;bottom:56px;height:60px}
+.pstrip .ln{position:absolute;left:0;right:0;top:12px;height:4px;background:#e3e7f0;border-radius:2px}
+.pstrip .lf{position:absolute;left:0;top:12px;height:4px;background:#1d5fe0;border-radius:2px;transition:width .8s ease}
+.pstrip .dt{position:absolute;top:2px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid #e3e7f0}
+.pstrip .dt.d{border-color:#1d5fe0;background:#1d5fe0}
+.pstrip .dt.c{border-color:#1d5fe0;background:#ffc533;transform:scale(1.3)}
+.pstrip .lb{position:absolute;top:34px;transform:translateX(-50%);font-size:15px;color:#8590a8;white-space:nowrap;font-weight:600}
+.pstrip .lb.c{color:#1d5fe0;font-weight:800}
+.pfull{position:absolute;left:80px;right:80px;top:100px;bottom:50px}
+.pfull .pcap{position:relative;left:auto;right:auto;top:auto;margin-bottom:22px}
+.pfull .pcap h2{font-size:56px}
+.pfull .pcap p{font-size:24px;max-width:none;margin-top:10px}
+.pdash{background:#f5f7fc;border:1px solid #e3e7f0;border-radius:26px;padding:24px 28px;display:grid;gap:18px}
+.pdash .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pdash .kpi{background:#fff;border-color:#e3e7f0;padding:16px 20px}
+.pdash .kpi .kl{font-size:17px;color:#525d75}
+.pdash .kpi .kv{font-size:46px}
+.pdash .kpi.hi{background:#1d5fe0}
+.pdash .kpi.hi .kl{color:#dbe6ff}
+.pdash .lower{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+.pdash .box{background:#fff;border:1px solid #e3e7f0;border-radius:18px;padding:14px 18px}
+.pdash .box h3{font-size:19px;margin-bottom:8px;color:#0e1525}
+.pdash svg text{stroke:#fff;fill:#525d75;font-size:14px}
+.pdash .br{font-size:17px;grid-template-columns:9.5em 1fr 3.5em}
+.pdash .br .tr{height:16px;background:#f5f7fc;border-color:#e3e7f0}
+.pdash .br .fl{transition:none}
+.pbadge{position:absolute;right:0;top:6px;background:#ffc533;color:#1a1300;border-radius:999px;font-weight:800;font-size:18px;padding:6px 16px}
+.pnever{display:none;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#0e1525;color:#fff;border-radius:999px;padding:12px 26px;font-size:20px;font-weight:600;white-space:nowrap}
+.pnever.on{display:block;animation:pop .4s}
+.pnever b{color:#ffc533}
+.ppers{display:grid;grid-template-columns:1fr 2.3fr;gap:30px;align-items:start}
+.ppers .ann{font-size:24px;padding:20px 24px;border-left-width:6px;background:#fff;color:#0e1525;border-color:#e3e7f0;border-left-color:#0f5b52}
+.ppers .ann small{font-size:16px;color:#525d75;margin-bottom:6px}
+.pplist{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ppc{display:none;background:#f5f7fc;border:1px solid #e3e7f0;border-radius:20px;padding:16px 18px}
+.ppc.on{display:grid;gap:8px;animation:pop .4s}
+.ppc b{font-size:19px}
+.ppc .k{font-size:15px;color:#525d75}
+.ppc .pm{display:block;max-width:100%;font-size:18px}
+.ppc .none{font-size:18px;color:#525d75;border:1px dashed #c5cbd8;border-radius:14px;padding:10px 14px}
+.pclose{position:absolute;inset:0;background:#1d5fe0;color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:60px 120px}
+.pclose .big{font-family:Georgia,serif;font-weight:800;font-size:150px;line-height:1;display:flex;align-items:center;gap:22px;letter-spacing:-.02em}
+.pclose .big svg{width:110px;height:110px}
+.pclose .v{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.15;max-width:26ch;margin-top:28px}
+.pclose .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:44px;text-align:left;width:1380px}
+.pclose .cols div{border-radius:22px;padding:20px 24px;font-size:21px;line-height:1.45}
+.pclose .cols .c{background:rgba(255,255,255,.14)}
+.pclose .cols .a{background:#fff;color:#0e1525}
+.pclose .cols .b{border:3px dashed #ffc533}
+.pclose .cols b{display:block;font-size:17px;font-weight:800;margin-bottom:6px}
+.pclose .cols .a b{color:#1d5fe0}
+.pclose .cols .b b{color:#ffc533}
+.pclose .fp{font-size:18px;color:#dbe6ff;margin-top:32px}
+.pfade{display:none}.pfade.on{display:block;animation:pop .5s ease-out}
+.cols.pfade.on{display:grid}
+.ptitle{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:0 120px;background:#fff}
+.ptitle h1{font-size:92px;line-height:1.02;letter-spacing:-.035em;font-weight:800;color:#0e1525}
+.ptitle h1 em{font-style:normal;color:#1d5fe0}
+.ptitle .sub{font-size:28px;color:#525d75;margin-top:26px}
+.ptitle .co{display:flex;align-items:center;gap:24px;margin-top:40px;font-size:22px;color:#525d75}
+.ptitle .co svg{width:76px;height:76px}
+.ptitle .co .wm{font-size:40px;color:#1d5fe0}
+.ptitle .note{position:absolute;left:120px;bottom:50px;font-size:17px;color:#8590a8}
+.ptitle .art{position:relative;height:560px}
+.bub{position:absolute;border-radius:34px;padding:22px 30px;font-size:26px;font-weight:600;max-width:440px;box-shadow:0 24px 40px -30px rgba(14,21,37,.5)}
+.bub.a{left:0;top:40px;background:#eef1f7;color:#0e1525;border-bottom-left-radius:10px}
+.bub.b{right:0;top:220px;background:#1d5fe0;color:#fff;border-bottom-right-radius:10px}
+.bub.c{left:40px;top:380px;background:#ffc533;color:#1a1300;border-bottom-left-radius:10px}
+@media(prefers-reduced-motion:reduce){.msg,.lnk,.mem li,.rem li,.pm.on,.pk.on,.ps,.ppc.on,.pfade.on,.pnever.on{animation:none}.typing i,.pt i{animation:none}.thread{scroll-behavior:auto}.br .fl{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crest" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="#0f5b52" stroke="#c8702a" stroke-width="2.5"/>
+      <path d="M12 47c6-2.4 12-2.4 18 0s12 2.4 22 0" fill="none" stroke="#c8702a" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+      <path d="M19 44 29 20M39 44 31 23" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M23.5 35.5h11.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M29.5 21c-1.5-5 .5-8.5 4.5-9.5s6.5 1 5.6 3.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="38.6" cy="14.6" r="2.6" fill="#fff"/>
+      <path d="M40.6 14.4 51 17" stroke="#c8702a" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="lz" viewBox="0 0 16 16"><path d="M2 3.5A2.5 2.5 0 0 1 4.5 1h7A2.5 2.5 0 0 1 14 3.5v5A2.5 2.5 0 0 1 11.5 11H7l-3.5 3v-3A2.5 2.5 0 0 1 2 8.5z" fill="currentColor"/></symbol>
+    <symbol id="bell" viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13.5h13L15 10.7V7.5a5 5 0 0 0-5-5zM8 15.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top pad">
+  <div class="in">
+    <div class="school">
+      <svg role="img" aria-label="Alder Point University mark"><use href="#crest"/></svg>
+      <div><b>Alder Point Companion</b><span>Alder Point University</span></div>
+    </div>
+    <span class="pow">Powered by <span class="wm"><svg aria-hidden="true"><use href="#lz"/></svg>Larzo</span></span>
+  </div>
+</header>
+<nav class="band pad" aria-label="Perspectives">
+  <div class="in">
+    <a class="tab" href="#parent" id="nav-parent">Parent</a>
+    <a class="tab" href="#student" id="nav-student">Student</a>
+    <a class="tab" href="#university" id="nav-university">University</a>
+    <a class="tab present" href="#present" id="nav-present"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Presentation</a>
+  </div>
+</nav>
+
+<main class="pad">
+  <div class="in">
+    <section class="view" id="v-parent" aria-labelledby="h-parent">
+      <h1 id="h-parent">Your family's university journey</h1>
+      <p class="lede">Maria Okafor's son Daniel starts at Alder Point this fall. Tap a reply to text Larzo as Maria, or press Play. Each moment has a <span class="demo">demo date</span>.</p>
+      <div id="parent-mount"></div>
+    </section>
+    <section class="view" id="v-student" aria-labelledby="h-student" hidden>
+      <h1 id="h-student">Priya's first year, from yes to finals</h1>
+      <p class="lede">Priya was just admitted. She has her own private Larzo account, separate from any parent's. Tap a reply to text as Priya, or press Play.</p>
+      <div id="student-mount"></div>
+    </section>
+    <section class="view" id="v-university" aria-labelledby="h-uni" hidden>
+      <div class="uhead">
+        <div>
+          <h1 id="h-uni">What Alder Point sees</h1>
+          <p class="lede">Approved, aggregated engagement only. Groups smaller than 20 people are suppressed. Private conversations and personal memories never reach the university.</p>
+        </div>
+        <span class="pill p" style="font-size:14px;padding:6px 14px">Proposed for universities · illustrative data</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filters">
+        <label>Audience<select id="f-aud"><option value="all">Students and parents</option><option value="stu">Students</option><option value="par">Parents</option></select></label>
+        <label>Academic year<select id="f-yr"><option value="27">2027–28 (demo)</option><option value="26">2026–27 pilot cohort (demo)</option></select></label>
+        <label>Engagement category<select id="f-cat"><option value="all">All categories</option><option value="dead">Deadlines and admin</option><option value="events">Events and campus life</option><option value="acad">Academic support</option><option value="career">Career</option><option value="well">Wellbeing resources</option></select></label>
+        <label>Date range<select id="f-rng"><option value="year">Full year</option><option value="sum">Summer (Jun–Aug)</option><option value="fall">Fall (Sep–Dec)</option><option value="spr">Spring (Jan–May)</option></select></label>
+        <label>University initiative<select id="f-init"><option value="all">All initiatives</option><option value="ori">Orientation</option><option value="fw">Family Weekend</option><option value="tui">Tuition deadlines</option><option value="car">Career events</option><option value="well">Wellbeing awareness</option></select></label>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card" style="margin-top:14px">
+        <h3>Engagement across the academic calendar <small>weekly active people, illustrative</small></h3>
+        <div class="legend"><span><i style="background:#1d5fe0"></i>Students</span><span><i style="background:#f26b3a"></i>Parents</span><span><i style="background:var(--sun)"></i>Selected date range</span></div>
+        <div class="readout" id="readout">Point at the chart to read a week.</div>
+        <div class="fig" id="chart"><svg id="chart-svg" role="img" aria-label="Weekly active students and parents across the academic year, with peaks at university milestones"></svg></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>Students versus parents</h3><div class="pair" id="pair"></div></div>
+        <div class="card"><h3>Common university information needs <small>questions asked</small></h3><div class="bars" id="needs"></div></div>
+        <div class="card"><h3>University resources discovered <small>people who opened a link</small></h3><div class="bars" id="res"></div></div>
+        <div class="card"><h3>Small-cohort suppression <small>students by residence hall</small></h3><div class="scroll"><table id="halls"></table></div><p class="empty" style="margin-top:8px">Any group under 20 people shows no figures, so no one can be singled out.</p></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Proactive messages by campaign <small>with the filters above</small></h3>
+        <div class="scroll"><table id="camps"></table></div>
+      </div>
+
+      <h2 style="margin-top:34px">Configure campaigns</h2>
+      <p class="lede">University teams set milestones, audiences and how often Larzo may reach out. Larzo writes each message in context, and people can change or stop proactive messages any time.</p>
+      <div class="card" style="margin-top:14px">
+        <div class="cfg">
+          <div class="clist" id="clist"></div>
+          <div class="form" id="cform">
+            <label class="f">Academic calendar milestone<input type="date" id="c-date"></label>
+            <label class="f">Messages before the milestone<select id="c-n"><option value="1">1 message</option><option value="2">2 messages</option><option value="3">3 messages</option></select></label>
+            <div class="full"><div class="checks" role="group" aria-label="Audience eligibility">
+              <label><input type="checkbox" id="c-stu">Students</label>
+              <label><input type="checkbox" id="c-par">Parents and families</label>
+              <label><input type="checkbox" id="c-fy">First-years only</label>
+              <label><input type="checkbox" id="c-on">Campaign active</label>
+            </div></div>
+            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Personal Larzo invitation</h3><div class="checks"><label><input type="checkbox" id="c-inv" checked>Let Larzo offer families and students an optional personal account, separate from Alder Point and directly with Larzo</label></div><p class="empty" id="c-inv-n">One invitation per person, never repeated. Turn off to keep the line school-only.</p></div>
+            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Planned sends <small style="font-weight:500;color:var(--soft)" id="c-elig"></small></h3><ul class="sends" id="c-sends"></ul></div>
+            <label class="f full">Most proactive messages per person each week: <b id="c-freq-v" style="color:var(--ink)">2</b><input type="range" id="c-freq" min="1" max="4" value="2"></label>
+            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">University resources Larzo may point to</h3><div class="checks" id="c-res"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:34px">One announcement, personalized</h2>
+      <p class="lede">The university writes one announcement and previews it against sample profiles it sets up. For real recipients, Larzo tailors the message inside each person's private space, using only what that person chose to share. Alder Point sees delivery and response totals, never the messages real people receive.</p>
+      <div class="card" style="margin-top:14px">
+        <div class="ctl" style="margin-bottom:12px"><label class="f" style="display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft);min-width:260px">Announcement<select id="ann-sel"><option value="fw">Family Weekend</option><option value="tui">Spring tuition deadline</option><option value="car">Fall career fair</option></select></label></div>
+        <div class="ann" id="ann"></div>
+        <div class="pers" id="pers"></div>
+        <p class="empty" style="margin-top:10px">Sample profiles, not real people. Administrators can't open any real recipient's message or profile.</p>
+      </div>
+
+      <div class="two" style="margin-top:14px">
+        <div class="card"><h3>What Alder Point sees</h3><ul class="ticks">
+          <li>Aggregated, approved engagement metrics</li><li>Totals with groups under 20 people suppressed</li><li>Which university resources were opened, in total</li><li>Campaign delivery, response and opt-out rates</li></ul></div>
+        <div class="card"><h3>What never leaves a person's private space</h3><ul class="ticks no">
+          <li>Personal conversations and personal memories</li><li>Any one person's activity or messages</li><li>A student's information, to a parent, unless the student chooses</li><li>Personal email, calendar, credentials, payments or documents</li><li>Anything in a personal Larzo account</li></ul></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="why pad" aria-labelledby="h-why">
+  <div class="in">
+    <div>
+      <h2 id="h-why">Every student and family gets a personal university companion</h2>
+      <p class="lede">Most university communication is built for everyone at once. Larzo is built for one person at a time.</p>
+    </div>
+    <div class="vs">
+      <div class="a"><h3>Traditional university communication</h3><ul><li>Generic newsletters</li><li>Mass emails</li><li>Static websites and portals</li><li>Reactive chatbots that wait for a question</li><li>One-way announcements</li><li>A new app or portal to log in to</li></ul></div>
+      <div class="b"><h3>Larzo</h3><ul><li>Personalized messages</li><li>Persistent memory of each person</li><li>Proactive, before the deadline</li><li>Two-way conversations</li><li>Follow-through and reminders</li><li>By text first, or on the school website or app</li></ul></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:6px">Works where your families already are</h3>
+      <p class="lede" style="margin:0 0 14px">The same companion, the same school-approved content and the same privacy rules, in whichever place each school prefers. Text needs no app and no login, so it is the default.</p>
+      <div class="chs">
+        <div class="ch"><h4>By text <span class="pill b">Larzo today</span></h4>
+          <div class="chf"><div class="top"><span class="url" style="text-align:center">Larzo · Alder Point</span></div><div class="body"><div class="msg i">Move-in is Mon–Thu, Aug 16–19. Have you booked Daniel’s slot yet? Afternoon slots are going fast.</div><div class="msg o">Not yet! Where do I book?</div><div class="msg i">Here’s the official link. Want a reminder tonight at 8?</div></div></div>
+          <p>No download or password. Larzo can reach families first, before a deadline.</p></div>
+        <div class="ch"><h4>On the school website <span class="pill p">Proposed</span></h4>
+          <div class="chf"><div class="top"><i></i><i></i><i></i><span class="url">alderpoint.edu/families</span></div><div class="site"><b>Parent &amp; Family Programs</b><span style="width:80%"></span><span style="width:60%"></span></div><div class="wdg"><div class="wh">Ask Alder Point · Powered by Larzo</div><div class="body"><div class="msg i">Move-in is Mon–Thu, Aug 16–19. Have you booked Daniel’s slot yet? Afternoon slots are going fast.</div><div class="msg o">Not yet! Where do I book?</div><div class="msg i">Here’s the official link. Want a reminder tonight at 8?</div></div></div></div>
+          <p>A chat window added to the school’s family pages with a small snippet of code.</p></div>
+        <div class="ch"><h4>Inside the campus app <span class="pill p">Proposed</span></h4>
+          <div class="chf"><div class="top app"><span>Alder Point</span><span>Family</span></div><div class="body"><div class="msg i">Move-in is Mon–Thu, Aug 16–19. Have you booked Daniel’s slot yet? Afternoon slots are going fast.</div><div class="msg o">Not yet! Where do I book?</div><div class="msg i">Here’s the official link. Want a reminder tonight at 8?</div></div><div class="tabs"><span>Home</span><span class="on">Larzo</span><span>Events</span><span>More</span></div></div>
+          <p>A tab in the app the school already has, with school branding and settings.</p></div>
+      </div>
+      <p class="chnote">Each school sets its own branding, tone, reminders, approved content and languages. A standalone Larzo app is possible later; most families don’t download a separate app for one school.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">What a university could get <span class="pill i">Hypotheses to test in a pilot</span></h3>
+      <div class="scroll"><table class="vt">
+        <thead><tr><th>University objective</th><th>Larzo's potential value</th><th>How a pilot could test it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Student success</b></td><td>Help students navigate deadlines, resources and opportunities</td><td>Confirmed deadline completion and resources discovered, against a comparison group</td></tr>
+          <tr><td><b>Operational efficiency</b></td><td>Fewer repetitive administrative inquiries</td><td>Volume of common questions to campus offices before and during the pilot</td></tr>
+          <tr><td><b>Family engagement</b></td><td>Relevant, ongoing relationships with parents</td><td>Parent activation, response and opt-out rates over the year</td></tr>
+          <tr><td><b>Student retention</b></td><td>Students find and use support earlier</td><td>Timing of first tutoring, advising and counseling visits; term-to-term persistence</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:6px">Two products, kept apart</h3>
+      <p class="lede" style="margin:0 0 14px">The school edition covers only what the school approves. Everyday personal help is a separate Larzo account that families and students can choose, directly with Larzo.</p>
+      <div class="bp">
+        <div class="prop"><h3><span class="pill p">Proposed</span>School edition, not yet built</h3><ul class="ticks"><li>School-approved content only: calendar, events, resources, campaigns</li><li>Reminders and memory about the person's university journey, which they can view or delete</li><li>University branding and an administrator dashboard with aggregated data</li><li>Organization privacy controls and small-cohort suppression</li><li>An optional invitation to personal Larzo, which each school can switch off</li></ul></div>
+        <div><h3><span class="pill b">Larzo today</span>Personal Larzo, optional</h3><ul class="ticks"><li>Text message conversations</li><li>Persistent personal memory</li><li>Reminders and follow-up</li><li>Everyday help: lists, appointments, ideas, goals</li><li>Its own account, terms and number, directly with Larzo</li></ul></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">Privacy and trust</h3>
+      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate, private accounts</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Personal Larzo is a separate account; nothing moves between the two without the person's consent</li><li style="margin-bottom:7px">University content and personal memories are kept logically separate</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
+    </div>
+    <p class="vision">From admission to graduation, a companion that understands your university journey.</p>
+  </div>
+</section>
+
+<footer class="pad">
+  <div class="in">
+    <p><strong>Interactive concept · All information and metrics are simulated.</strong></p>
+    <p>Alder Point University is fictional, as are its people, places and dates. No real messages are sent.</p>
+  </div>
+</footer>
+
+<div class="pres" id="pres" hidden>
+  <div class="pwrap" id="pwrap"><div class="pstage" id="pstage" aria-live="off"></div></div>
+  <div class="pctl">
+    <a href="#parent" id="p-exit">Exit</a>
+    <button type="button" class="pri" id="p-play">Play</button>
+    <button type="button" id="p-restart">Restart</button>
+    <input type="range" id="p-seek" min="0" max="1000" value="0" aria-label="Presentation position">
+    <span class="tc" id="p-time">0:00 / 0:00</span>
+    <button type="button" id="p-full">Full screen</button>
+    <span class="kb">Space play/pause · R restart · F full screen</span>
+  </div>
+</div>
+
+<script>
+{
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BELL = '<svg aria-hidden="true"><use href="#bell"/></svg>';
+
+/* ---------- Conversation scripts ---------- */
+const PARENT = { key: 'parent', who: 'Maria', line: 'Alder Point Companion', scenes: [
+  { m: 'June', label: 'Orientation', date: 'Mon, Jun 7, 2027',
+    built: 'Text conversation, reminders, memory, shared checklist', prop: "Alder Point's orientation dates and logistics",
+    old: 'A mass email to every family: “Orientation registration is now open.”',
+    neu: 'Larzo asks Maria directly, sets the reminder she chose, builds her checklist and remembers she wants to stay walkable.',
+    pages: { c: { type: 'check', title: "Daniel's orientation checklist", items: [
+      ['Book a hotel within walking distance', 'Lakeview Inn is a 10-minute walk to the Quad'],
+      ['Check in Mon, Jun 28 at 11:00am', "Daniel's session · Student Center lobby"],
+      ['Confirm orientation registration', 'By Fri, Jun 18 · orientation portal'],
+      ['Plan travel from Phoenix', 'Arrive Sun, Jun 27; sessions start Mon at 8:30am'],
+      ['Parking', 'Orientation day pass, Lot C, $8 a day'],
+      ['Required documents', "Daniel's photo ID, immunization record in the Health Portal, signed housing agreement"],
+      ['Questions to ask at orientation', 'Meal plan options · reaching advising · package address']] } },
+    steps: [
+      ['l', "Welcome to the Alder Point family, Maria! Daniel's orientation is three weeks from today. His session checks in Mon, Jun 28 at 11am and runs through Tuesday afternoon. Have you booked your accommodation yet?"],
+      ['u', [['No, I keep forgetting.']]],
+      ['l', 'Easy to do with everything going on. When would you like me to remind you? I can also put together a list of everything you need for orientation.'],
+      ['u', [['Remind me Saturday and help me make a checklist.'], ['Just remind me Saturday.', [['l', 'Will do. Want the checklist too? It covers the hotel, registration, travel, parking and documents.'], ['u', [['Sure, go ahead.']]]]]]],
+      ['rem', 'Sat, Jun 12 · 9:00am', 'Book a hotel for orientation (Jun 27 to 29)'],
+      ['l', "Done, I'll text you Saturday at 9am. Will you be flying in? And any preference on where to stay?"],
+      ['u', [['Flying from Phoenix. Somewhere walkable, we drove in circles last visit.']]],
+      ['m', 'phx', 'Home is Phoenix, AZ: out of state, flies in', 'Family'],
+      ['m', 'walk', 'Prefers a hotel within walking distance of campus', 'Preference'],
+      ['l', "Got it, I'll remember both. Here's your orientation checklist. Tick things off as you go:"],
+      ['link', "Daniel's orientation checklist", 'larzo.app/c/7KQ2'],
+      ['page', 'c'],
+      ['l', 'One more thing: orientation registration needs confirming by Fri, Jun 18. Want me to check in the night before?'],
+      ['u', [['Yes please.']]],
+      ['rem', 'Thu, Jun 17 · 7:00pm', 'Confirm orientation registration (by Jun 18)'],
+      ['l', "I'll text you Thursday at 7pm. Talk Saturday!"]] },
+  { m: 'August', label: 'Move-in', date: 'Wed, Aug 4, 2027',
+    built: 'Reminders, memory, recommendations', prop: "Move-in schedule, booking link and Alder Point's list of nearby hotels",
+    old: 'A move-in email to every family, with a link to a 12-page PDF.',
+    neu: 'Sends the booking link, suggests a slot and hotels that fit what Maria said she wants, and follows up.',
+    pages: { h: { type: 'events', title: 'Hotels near campus', items: [
+      ['Lakeview Inn', '10-minute walk to campus · from $149 a night'], ['Alder Point Lodge', '15-minute walk · from $129 a night'],
+      ['Heron Suites', '5 minutes by car · free campus shuttle · from $119 a night']] } },
+    steps: [
+      ['l', "First-year move-in runs Monday to Thursday, Aug 16 to 19, and each family books a move-in slot. Have you booked Daniel's slot yet? Here's the link:"],
+      ['link', 'Book a move-in slot', 'Official Alder Point housing portal', 'off'],
+      ['u', [['Not yet. Which day is best?']]],
+      ['l', "Monday and Tuesday mornings fill first. Since you're flying in from Phoenix, an afternoon slot gives you time to land and pick up a car."],
+      ['r', 'phx'],
+      ['u', [['Booked Tuesday at 2pm!']]],
+      ['m', 'slot', 'Move-in slot: Tue, Aug 17 at 2pm', 'Family'],
+      ['l', "Great, I've saved it. Want hotel ideas for Monday night? I remember you like staying walkable to campus."],
+      ['r', 'walk'],
+      ['u', [['Yes please.']]],
+      ['l', "These are from Alder Point's list of nearby hotels. Lakeview Inn is the closest walk:"],
+      ['link', 'Hotels near campus', 'larzo.app/c/H817'],
+      ['page', 'h'],
+      ['u', [['Lakeview Inn looks good. Remind me to book tonight.']]],
+      ['save', [0]],
+      ['rem', 'Wed, Aug 4 · 8:00pm', 'Book Lakeview Inn for Mon, Aug 16'],
+      ['rem', 'Mon, Aug 16 · 6:00pm', 'Move-in tomorrow at 2pm: photo ID, unload at Lot C'],
+      ['l', "Done. I'll text you tonight at 8, and again the evening before move-in with what to bring. Anything else?"],
+      ['u', [['Daniel wants to try out for club soccer.']]],
+      ['m', 'soccer', 'Daniel is interested in club soccer', 'Family'],
+      ['l', "Nice. Tryouts are the first week of classes. I'll keep an eye out for soccer events."]] },
+  { m: 'September', label: 'Family Weekend', date: 'Mon, Sep 20, 2027',
+    built: 'Memory across months, reminders, saved plans', prop: 'Family Weekend events and hotel block dates',
+    old: 'The full event calendar, sent to every family.',
+    neu: "Recalls Maria's hotel preference and Daniel's interest, suggests events that fit and saves the ones she picks.",
+    pages: { e: { type: 'events', title: 'Family Weekend picks', items: [
+      ["Family breakfast with the deans", 'Sat 9:00am · Commons Hall'], ['Herons club soccer vs. Lakeshore', 'Sat 1:00pm · North Field'],
+      ['Lantern walk on the lake', 'Sat 8:00pm · Boathouse'], ['Farewell brunch', 'Sun 10:30am · Commons Hall']] } },
+    steps: [
+      ['l', 'Family Weekend is coming up, Oct 15 to 17! I remember you wanted to stay walkable to campus. Want me to remind you to book before hotels fill? The Lakeview Inn family block closes Sep 30.'],
+      ['r', 'walk'],
+      ['u', [['Yes. Also, what events are happening?']]],
+      ['rem', 'Thu, Sep 23 · 8:00pm', 'Book a walkable hotel for Family Weekend (block closes Sep 30)'],
+      ['l', "I'll remind you Thursday at 8pm. Here's what I'd pick for you and Daniel, including the Herons club soccer game on Saturday at 1:"],
+      ['r', 'soccer'],
+      ['link', 'Family Weekend picks', 'larzo.app/c/FW15'],
+      ['page', 'e'],
+      ['l', 'Want me to save any of these to your plans?'],
+      ['u', [['Save the soccer game and the lantern walk.']]],
+      ['save', [1, 2]],
+      ['l', 'Saved. I\'ll text your plan the morning you arrive, with walking times from the Lakeview Inn.']] },
+  { m: 'October', label: 'Tuition', date: 'Mon, Oct 25, 2027',
+    built: 'Conversation, reminders, follow-up', prop: 'Tuition dates and a link to the official portal',
+    old: "A billing notice email with a link to the bursar's FAQ.",
+    neu: 'Asks what Maria plans to do, sends her to the official portal, and follows up until it is done.',
+    pages: {},
+    steps: [
+      ['l', "A quick heads-up: spring tuition is due Wed, Jan 5. Have you decided whether you're paying in full or using a payment plan?"],
+      ['u', [['I need to set up a payment plan.']]],
+      ['l', "I can help with that. Payment plans are set up in Alder Point's Student Financial Services portal. Enrollment for spring plans closes Mon, Nov 15."],
+      ['u', [['What are the steps?', [['l', '1. Daniel adds you as an authorized payer.\n2. You sign in and choose a 4 or 5 month plan.\n3. Pay the plan enrollment fee.']]], ['Just send me the link.']]],
+      ['link', 'Student Financial Services', 'Official Alder Point portal', 'off'],
+      ['l', "I can't see your account or take payments, and I'll never ask for bank details or passwords. That all stays in the official portal. Want a reminder to do it?"],
+      ['u', [['Yes, Saturday morning.']]],
+      ['rem', 'Sat, Oct 30 · 10:00am', 'Set up the spring payment plan (closes Nov 15)'],
+      ['rem', 'Thu, Nov 11 · 6:00pm', 'Follow-up: is the payment plan set up?'],
+      ['m', 'plan', 'Paying spring tuition with a payment plan', 'Family'],
+      ['l', "Done. If it's still open on Nov 11, I'll check in. Just text DONE once it's set up."]] },
+  { m: 'November', label: 'Winter break', date: 'Mon, Nov 8, 2027',
+    built: 'Memory, reminders', prop: 'Residence hall closing and finals dates',
+    old: 'A residence life email listing closing dates for every hall.',
+    neu: "Knows Daniel flies home out of state, connects his finals to the hall closing and reminds Maria to book.",
+    pages: {},
+    steps: [
+      ['l', "Winter break is coming up. Since Daniel's flying home to Phoenix, have you booked his flight? Residence halls close Sat, Dec 18 at noon."],
+      ['r', 'phx'],
+      ['u', [['Not yet. When should he fly?']]],
+      ['l', 'Finals run Dec 13 to 17. Once Daniel knows his last exam, a flight the evening of the 17th or the morning of the 18th works. Holiday fares tend to climb, so booking soon helps.'],
+      ['l', 'Want me to keep track of the closing date and remind you to book?'],
+      ['u', [['Yes, remind me Friday.']]],
+      ['rem', 'Fri, Nov 12 · 7:00pm', "Book Daniel's flight home to Phoenix (halls close Dec 18, noon)"],
+      ['rem', 'Fri, Dec 10 · 6:00pm', 'Daniel packs what he needs; halls reopen Sun, Jan 9'],
+      ['m', 'winter', 'Daniel flies home to Phoenix for winter break', 'Family'],
+      ['l', "Done. I'll also nudge you Dec 10 so Daniel packs what he needs, since halls stay closed until Jan 9."]] }
+]};
+
+const STUDENT = { key: 'student', who: 'Priya', line: 'Alder Point Companion', scenes: [
+  { m: 'May', label: 'Admitted', date: 'Thu, May 6, 2027',
+    built: 'Conversation, shared checklist, reminders', prop: 'Admission milestones and portal links',
+    old: 'An admitted-student portal with a 20-item to-do list.',
+    neu: 'The same steps, in order, by text, with a nudge before each one.',
+    pages: { c: { type: 'check', title: 'Before you arrive', items: [
+      ['Register for orientation', 'By Fri, Jun 18'], ['Upload immunization records', 'By Thu, Jul 1 · Health Portal'],
+      ['Course registration', 'At orientation, Jun 28 to 29'], ['Check your housing assignment', 'Released Fri, Jul 30 · housing portal'],
+      ['Set up direct deposit for refunds', 'By Sun, Aug 1 · for eligible student account refunds'],
+      ['Fall tuition', 'Due Tue, Aug 10'], ['Book a move-in slot', 'Move-in runs Mon to Thu, Aug 16 to 19']] } },
+    steps: [
+      ['l', "Congratulations on joining the Herons, Priya! I'm your Alder Point companion. I'll help you keep track of everything before you arrive. Want to see what's coming up?"],
+      ['u', [["Yes please, it's a lot."]]],
+      ['l', "Here's your before-arrival list, in the order things are due. I'll nudge you before each one."],
+      ['link', 'Before you arrive', 'larzo.app/c/PR26'],
+      ['page', 'c'],
+      ['u', [["What's due first?"]]],
+      ['l', "Orientation registration by Jun 18, then immunization records by Thu, Jul 1. I can't see your health records, so just text DONE when they're uploaded."],
+      ['u', [['Remind me about immunizations next week.']]],
+      ['rem', 'Thu, May 13 · 4:00pm', 'Upload immunization records to the Health Portal'],
+      ['l', "Done. I'll text you Thursday at 4pm."]] },
+  { m: 'July', label: 'Housing', date: 'Fri, Jul 30, 2027',
+    built: 'Memory, shared list, reminders', prop: 'Housing release date and refund setup steps',
+    old: 'A generic packing list for every hall.',
+    neu: 'Remembers Priya is in Birch Hall, tailors her list and reminds her about refund direct deposit.',
+    pages: { c: { type: 'check', title: 'Birch Hall move-in list', items: [
+      ['XL twin sheets and a mattress topper', 'Birch beds are extra-long'], ['Shower caddy', ''],
+      ['Desk lamp and power strip', 'Surge-protected only'], ['Laptop and chargers', ''],
+      ['Book your move-in slot', 'Mon to Thu, Aug 16 to 19 · housing portal']] } },
+    steps: [
+      ['l', 'Housing assignments are live in the housing portal today. Have you checked yours?'],
+      ['u', [['Birch Hall! With a roommate from Chicago.']]],
+      ['m', 'birch', 'Lives in Birch Hall, first-year', 'About Priya'],
+      ['l', "Nice, Birch is right by the Learning Commons. Rooms have extra-long twin beds, so you'll need XL sheets. Want a move-in list for Birch?"],
+      ['u', [['Yes!']]],
+      ['link', 'Birch Hall move-in list', 'larzo.app/c/BH20'],
+      ['page', 'c'],
+      ['l', "Also: set up direct deposit for refunds by Sun, Aug 1, so any eligible refund on your student account reaches you faster. It's done in the Student Financial Services portal. I don't need your bank details."],
+      ['u', [['Remind me tomorrow.']]],
+      ['rem', 'Sat, Jul 31 · 11:00am', 'Set up refund direct deposit (by Aug 1)'],
+      ['l', 'Will do.']] },
+  { m: 'August', label: 'Add/drop', date: 'Mon, Aug 30, 2027',
+    built: 'Conversation, reminders', prop: 'Add/drop deadline and advising hours',
+    old: 'An academic calendar PDF.',
+    neu: 'Asks how classes are going and connects Priya to her advisor before the deadline.',
+    pages: {},
+    steps: [
+      ['l', 'First week down! Add/drop closes this Friday, Sep 3. How are your classes feeling?'],
+      ['u', [["Good, but I'm unsure about Calc II.", [['l', 'Worth talking with your advisor before Friday, since dropping can change your credit load. Advising has walk-in hours Wednesday 1 to 4pm. Want a reminder?'], ['u', [['Yes please.']]]]], ['All good so far!', [['l', 'Great to hear. If anything changes, add/drop closes Friday and advising has walk-in hours Wednesday 1 to 4pm.'], ['u', [['Remind me Wednesday, just in case.']]]]]]],
+      ['rem', 'Wed, Sep 1 · 12:00pm', 'Advising walk-in, 1 to 4pm (add/drop closes Fri)'],
+      ['l', "I'll remind you Wednesday at noon. Good luck this week!"]] },
+  { m: 'September', label: 'Finance club', date: 'Tue, Sep 7, 2027',
+    built: 'Memory, reminders', prop: 'Alder Point clubs and career events',
+    old: 'A weekly events newsletter with 60 listings.',
+    neu: "Remembers Priya's interest and brings her the two events that fit, two weeks later.",
+    pages: {},
+    steps: [
+      ['u', [["I'm interested in finance but haven't joined any clubs yet."]]],
+      ['m', 'fin', "Interested in finance; hasn't joined a club yet", 'Interest'],
+      ['l', "Good to know, I'll keep an eye out for you. The Club Fair is Thursday on the Quad."],
+      ['gap', 'Two weeks later · Tue, Sep 21, 2027'],
+      ['l', 'You mentioned being interested in finance. The Heron Investment Club has an info session Thursday at 6pm, and the Career Center has a career development workshop, Breaking into Finance, next Tuesday. Want to know more?'],
+      ['r', 'fin'],
+      ['u', [['Tell me about the info session.']]],
+      ['l', "It's 45 minutes in Alder Hall 210, open to first-years, no experience needed. Members help run a student-managed portfolio. Want a reminder Thursday at 5?"],
+      ['u', [['Yes, and save the workshop too.']]],
+      ['rem', 'Thu, Sep 23 · 5:00pm', 'Heron Investment Club info session, 6pm, Alder Hall 210'],
+      ['rem', 'Tue, Sep 28 · 9:00am', 'Breaking into Finance workshop, Career Center'],
+      ['l', 'Both saved.']] },
+  { m: 'October', label: 'Career fair', date: 'Mon, Oct 4, 2027',
+    built: 'Memory, shared plan, reminders', prop: 'Career fair employers and Career Center services',
+    old: 'A career fair flyer with 80 employers.',
+    neu: 'Filters the fair to finance employers that take first-years and builds a prep plan.',
+    pages: { c: { type: 'check', title: 'Career fair prep', items: [
+      ['Draft a one-page resume', 'Career Center template'], ['Book a resume review', 'By Fri, Oct 8'],
+      ['Practice a 30-second intro', ''], ['Pick 5 employers to visit', 'The ones that hire first-years'], ['Business casual outfit', '']] } },
+    steps: [
+      ['l', "The fall Internship and Career Fair is Thu, Oct 14. Since you're interested in finance: 12 employers there hire for finance or accounting, and 5 take first-years. Want help getting ready?"],
+      ['r', 'fin'],
+      ['u', [["Yes, I don't even have a resume."]]],
+      ['l', "Let's fix that. Here's a prep plan, and the Career Center does free 20-minute resume reviews."],
+      ['link', 'Career fair prep', 'larzo.app/c/CF14'],
+      ['page', 'c'],
+      ['rem', 'Fri, Oct 8 · 3:00pm', 'Book a Career Center resume review'],
+      ['l', "I'll remind you Friday to book the review."]] },
+  { m: 'October', label: 'Tough week', date: 'Wed, Oct 20, 2027',
+    built: 'Conversation, planning, check-in', prop: 'Alder Point support resources',
+    old: "A wellness page on the website, found only if Priya goes looking.",
+    neu: 'Helps Priya order her week and points her to campus support. Larzo is not counseling, advising or an emergency service.',
+    pages: { c: { type: 'check', title: 'This week', items: [
+      ['Econ problem set', 'Tonight, 90 minutes · due Thu'], ['Chem lab report', 'Thu after class · tutors 2 to 6pm'],
+      ['Club meeting', 'Ask for a co-lead, or keep it to 20 minutes']] } },
+    steps: [
+      ['u', [["I'm feeling overwhelmed with everything I have to get done this week."]]],
+      ['l', "That's a lot to carry. Let's sort it together. What's on your plate?"],
+      ['u', [["Econ problem set Thursday, chem lab report Friday, and I'm leading a club meeting."]]],
+      ['l', "Here's one way to order it: tonight, 90 minutes on the econ set, since it's due first. Thursday after class, draft the lab report; the Learning Commons has chemistry tutors 2 to 6pm. For the meeting, could someone co-lead, or could you keep it to 20 minutes?"],
+      ['page', 'c'],
+      ['u', [["That helps. Honestly I've been stressed for a while."]]],
+      ['l', "Thank you for telling me. I'm not a counselor, but the Alder Point Counseling Center has free walk-in hours weekdays 10am to 4pm, and talking with them can really help. Want their number?"],
+      ['u', [['Yes, send it.']]],
+      ['l', 'Counseling Center: (555) 010-4357, Student Health Building.\nIf you ever feel unsafe, call or text 988, or call 911.\nCan I check in Friday to see how the week went?'],
+      ['u', [['OK.']]],
+      ['rem', 'Fri, Oct 22 · 5:00pm', 'Check in on how the week went'],
+      ['l', "I'll text you Friday. You've got this."]] },
+  { m: 'November', label: 'Registration', date: 'Mon, Nov 1, 2027',
+    built: 'Memory, reminders', prop: 'Registration dates and course catalog',
+    old: 'A registrar email to all first-years.',
+    neu: "Connects registration to Priya's finance interest and gets her to an advisor in time.",
+    pages: {},
+    steps: [
+      ['l', "Spring registration opens Mon, Nov 15 for first-years. You'll need to meet your advisor to clear your registration hold first. Want ideas for finance courses to ask about?"],
+      ['r', 'fin'],
+      ['u', [['Yes.']]],
+      ['l', "Ask about ACCT 101, Intro to Financial Accounting, and ECON 102, Microeconomics. Both count toward the finance minor. Advising slots fill the week before, so I'd book this week."],
+      ['u', [['Remind me tomorrow.']]],
+      ['rem', 'Tue, Nov 2 · 10:00am', 'Book advising to clear the registration hold'],
+      ['l', 'Done.']] }
+]};
+
+/* ---------- Conversation engine ---------- */
+function mountStory(P) {
+  const k = P.key;
+  document.getElementById(k + '-mount').innerHTML =
+    '<ol class="tl" id="' + k + '-tl" aria-label="Milestones"></ol>' +
+    '<div class="stage"><div><div class="phone"><div class="screen">' +
+      '<div class="pbar" id="' + k + '-pbar"></div>' +
+      '<div class="thread" id="' + k + '-thread" aria-live="polite"></div>' +
+      '<div class="chips" id="' + k + '-chips"></div></div></div></div>' +
+    '<div class="side">' +
+      '<div class="ctl"><button class="btn pri" type="button" id="' + k + '-play">Play this moment</button><button class="btn" type="button" id="' + k + '-restart">Restart</button><button class="btn" type="button" id="' + k + '-next">Next moment</button></div>' +
+      '<p class="when" id="' + k + '-when"></p>' +
+      '<div class="card"><div class="cmp" id="' + k + '-cmp"></div></div>' +
+      '<div class="cards">' +
+        '<div class="card"><h3>Larzo remembers <small id="' + k + '-memk"></small></h3><ul class="mem" id="' + k + '-mem"></ul></div>' +
+        '<div class="card"><h3>Reminders set in this moment</h3><ul class="rem" id="' + k + '-rem"></ul></div>' +
+        '<div class="card pg wide" id="' + k + '-page" hidden></div>' +
+        '<div class="card wide"><div class="built" id="' + k + '-built"></div></div>' +
+      '</div></div></div>';
+
+  const $ = s => document.getElementById(k + '-' + s);
+  const thread = $('thread'), chips = $('chips'), memEl = $('mem'), remEl = $('rem'), pageEl = $('page');
+  let tok = 0, cur = 0, pend = null, mem = [], rems = [], page = null, run = null;
+  const SCHOOL_BAR = '<svg role="img" aria-label="Alder Point"><use href="#crest"/></svg><b>' + P.line + '</b><small>Text message · powered by <i>Larzo</i></small>';
+  const LARZO_BAR = '<svg class="lzi" role="img" aria-label="Larzo"><use href="#lz"/></svg><b>Larzo</b><small>Personal account · separate from Alder Point</small>';
+  function setBar(personal) {
+    $('pbar').innerHTML = personal ? LARZO_BAR : SCHOOL_BAR;
+    $('memk').textContent = personal ? 'personal account, separate from Alder Point' : 'private to ' + P.who + ', who can view or delete it';
+  }
+
+  $('tl').innerHTML = P.scenes.map((s, i) => '<li><button type="button" class="tlb" id="' + k + '-tl-' + i + '"><span class="tm">' + s.m + '</span><span class="tn">' + s.label + '</span></button></li>').join('');
+  P.scenes.forEach((s, i) => $('tl-' + i).addEventListener('click', () => play(i, {})));
+
+  const wait = ms => new Promise(r => setTimeout(r, REDUCE || run.inst ? 0 : ms));
+  function add(cls, text) {
+    const d = document.createElement('div'); d.className = cls;
+    if (text !== undefined) d.textContent = text;
+    thread.appendChild(d); thread.scrollTop = thread.scrollHeight; return d;
+  }
+  function renderMem() {
+    memEl.innerHTML = mem.length ? '' : '<li class="empty" style="border:0;background:none;padding:0">Nothing yet. Larzo saves what ' + P.who + ' shares.</li>';
+    mem.forEach(m => {
+      const li = document.createElement('li'); if (m.st === 'rec') li.className = 'recalled';
+      li.innerHTML = '<span><span class="k"></span><span class="t"></span></span>' + (m.st ? '<span class="pill st ' + (m.st === 'rec' ? 'p' : 'b') + '">' + (m.st === 'rec' ? 'Recalled' : 'New') + '</span>' : '');
+      li.querySelector('.k').textContent = m.tag; li.querySelector('.t').textContent = m.text;
+      memEl.appendChild(li);
+    });
+  }
+  function renderRem() {
+    remEl.innerHTML = rems.length ? '' : '<li class="empty" style="border:0;background:none;padding:0;display:block">None yet.</li>';
+    rems.forEach(r => {
+      const li = document.createElement('li'); li.innerHTML = BELL + '<b></b><span></span>';
+      li.querySelector('b').textContent = r[0]; li.querySelector('span').textContent = r[1]; remEl.appendChild(li);
+    });
+  }
+  function renderPage() {
+    if (!page) { pageEl.hidden = true; return; }
+    pageEl.hidden = false;
+    let h = '<h3></h3>';
+    if (page.type === 'check') h += '<ul>' + page.items.map((it, i) => '<li><label><input type="checkbox" id="' + k + '-pc-' + i + '"' + (it.done ? ' checked' : '') + '><span>' + it[0] + (it[1] ? '<small>' + it[1] + '</small>' : '') + '</span></label></li>').join('') + '</ul>';
+    if (page.type === 'events') h += page.items.map((it, i) => '<div class="ev"><span>' + it[0] + '<small>' + it[1] + '</small></span><button type="button" class="sv" id="' + k + '-sv-' + i + '" aria-pressed="' + !!it.saved + '">' + (it.saved ? 'Saved' : 'Save') + '</button></div>').join('');
+    if (page.type === 'list') h += '<ul>' + page.items.map((it, i) => '<li><label><input type="checkbox" id="' + k + '-pl-' + i + '"><span>' + it[0] + '</span></label></li>').join('') + '</ul>';
+    h += '<p class="pgsrc">' + (page.type === 'list' ? 'Private to ' + P.who + '. Text Larzo to add more.' : 'Opens from the link Larzo texted. No app or login needed.') + '</p>';
+    pageEl.innerHTML = h; pageEl.querySelector('h3').textContent = page.title;
+    pageEl.querySelectorAll('input[type=checkbox]').forEach((c, i) => c.addEventListener('change', () => { if (page.type === 'check') page.items[i].done = c.checked; }));
+    pageEl.querySelectorAll('.sv').forEach((b, i) => b.addEventListener('click', () => { page.items[i].saved = !page.items[i].saved; renderPage(); }));
+  }
+  function choose(opts, r) {
+    chips.innerHTML = '<span class="hint">Tap to reply</span>';
+    return new Promise(res => {
+      pend = res;
+      const btns = opts.map((o, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = o[0];
+        b.addEventListener('click', () => { if (pend === res) { pend = null; chips.innerHTML = ''; res(o); } });
+        chips.appendChild(b); return b;
+      });
+      if (r.auto) setTimeout(() => { if (pend === res && r.t === tok) { btns[0].classList.add('pick'); setTimeout(() => btns[0].click(), REDUCE ? 0 : 350); } }, REDUCE ? 0 : 1100);
+    });
+  }
+  async function exec(steps, sc, r) {
+    for (const s of steps) {
+      if (r.t !== tok) return false;
+      const t = s[0];
+      if (t === 'l') {
+        if (!r.inst && !REDUCE) { const ty = add('typing'); ty.innerHTML = '<i></i><i></i><i></i>'; await wait(Math.min(1500, 520 + s[1].length * 7)); ty.remove(); if (r.t !== tok) return false; }
+        add('msg i', s[1]); await wait(260);
+      } else if (t === 'u') {
+        const o = await choose(s[1], r);
+        if (!o || r.t !== tok) return false;
+        r.inst = false; add('msg o', o[0]); await wait(420);
+        if (o[1]) { const rr = await exec(o[1], sc, r); if (rr !== true) return rr; }
+      } else if (t === 'm') { mem.forEach(m => { if (m.st === 'new') m.st = ''; }); mem.push({ id: s[1], text: s[2], tag: s[3], st: 'new' }); renderMem(); }
+      else if (t === 'r') { const m = mem.find(x => x.id === s[1]); if (m) { m.st = 'rec'; renderMem(); } }
+      else if (t === 'rem') { rems.push([s[1], s[2]]); renderRem(); }
+      else if (t === 'link') {
+        const d = add('lnk' + (s[3] ? ' off' : ''));
+        d.innerHTML = '<div class="lh"></div><div><b></b><span></span></div>';
+        d.querySelector('.lh').textContent = s[3] ? 'Official university site' : 'Larzo page';
+        d.querySelector('b').textContent = s[1]; d.querySelector('span').textContent = s[2];
+        await wait(300);
+      } else if (t === 'page') { const p = sc.pages[s[1]]; page = { type: p.type, title: p.title, items: p.items.map(x => Object.assign([...x], {})) }; renderPage(); }
+      else if (t === 'save') { s[1].forEach(i => { page.items[i].saved = true; }); renderPage(); }
+      else if (t === 'gap') { add('gap', s[1]); await wait(700); }
+      else if (t === 'end') return 'end';
+      else if (t === 'switch') {
+        await wait(500); if (r.t !== tok) return false;
+        setBar(true); thread.innerHTML = ''; add('gap', 'Personal Larzo · its own account and number'); mem = []; renderMem(); await wait(500);
+      }
+    }
+    return true;
+  }
+  function priorMem(i) {
+    const out = [];
+    const walk = steps => steps.forEach(s => { if (s[0] === 'm') out.push({ id: s[1], text: s[2], tag: s[3], st: '' }); if (s[0] === 'u' && s[1][0][1]) walk(s[1][0][1]); });
+    for (let j = 0; j < i; j++) walk(P.scenes[j].steps);
+    return out;
+  }
+  async function play(i, opt) {
+    i = Math.max(0, Math.min(P.scenes.length - 1, i));
+    tok++; if (pend) { const p = pend; pend = null; p(null); }
+    cur = i; const sc = P.scenes[i];
+    run = { t: tok, auto: !!opt.auto, inst: !!opt.inst };
+    thread.innerHTML = ''; chips.innerHTML = ''; mem = priorMem(i); rems = []; page = null; setBar(false);
+    renderMem(); renderRem(); renderPage();
+    P.scenes.forEach((_, j) => { const b = $('tl-' + j); b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); });
+    $('when').innerHTML = '<span class="demo"></span> ' + sc.m + ' · ' + sc.label;
+    $('when').querySelector('.demo').textContent = sc.date === 'Any day' ? 'Any day' : 'Demo date · ' + sc.date;
+    $('cmp').innerHTML = '<div class="old"><b>Usual university communication</b></div><div class="new"><b>With Larzo</b></div>';
+    $('cmp').querySelector('.old').append(sc.old); $('cmp').querySelector('.new').append(sc.neu);
+    $('built').innerHTML = '<p><span class="pill b">Larzo today</span><span></span></p><p><span class="pill p">Proposed</span><span></span></p>';
+    const sp = $('built').querySelectorAll('p>span:last-child'); sp[0].textContent = sc.built; sp[1].textContent = sc.prop;
+    add('day', sc.date);
+    const ok = (await exec(sc.steps, sc, run)) !== false;
+    if (ok && run.t === tok) chips.innerHTML = '<span class="hint">End of this moment.</span>' + (i < P.scenes.length - 1 ? '' : '');
+    if (ok && run.t === tok && i < P.scenes.length - 1) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = 'Next: ' + P.scenes[i + 1].label;
+      b.addEventListener('click', () => play(i + 1, {})); chips.appendChild(b);
+    }
+    return ok;
+  }
+  $('play').addEventListener('click', () => play(cur, { auto: true }));
+  $('restart').addEventListener('click', () => play(cur, {}));
+  $('next').addEventListener('click', () => play((cur + 1) % P.scenes.length, {}));
+  play(0, { inst: true });
+  return { play };
+}
+mountStory(PARENT);
+mountStory(STUDENT);
+
+/* ---------- Illustrative university data ---------- */
+const BASE = { stu: { inv: 4800, onb: 3940, act: .84, wau: .55, msgs: 41200, resp: .46, res: 6900, rem: .61, opt: .021 },
+               par: { inv: 3600, onb: 2610, act: .82, wau: .51, msgs: 23600, resp: .58, res: 2300, rem: .72, opt: .016 } };
+const ELIG = { all: { stu: 1, par: 1 }, ori: { stu: .3, par: .42 }, fw: { stu: .25, par: 1 }, tui: { stu: .6, par: .85 }, car: { stu: .7, par: .004 }, well: { stu: 1, par: 0 } };
+const MSGSH = { all: 1, ori: .18, fw: .08, tui: .14, car: .12, well: .06 };
+const SEAS = { all: { sum: .26, fall: .42, spr: .32 }, ori: { sum: .9, fall: .1, spr: 0 }, fw: { sum: 0, fall: 1, spr: 0 }, tui: { sum: .3, fall: .35, spr: .35 }, car: { sum: .05, fall: .55, spr: .4 }, well: { sum: .05, fall: .5, spr: .45 } };
+const WAUS = { year: 1, sum: .72, fall: 1.18, spr: .96 };
+const CATSH = { all: 1, dead: .38, events: .22, acad: .18, career: .12, well: .1 };
+const RESPADJ = { all: 0, ori: .08, fw: .1, tui: .04, car: -.03, well: -.06 };
+const YF = { '27': 1, '26': .12 };
+const INAME = { ori: 'Orientation', fw: 'Family Weekend', tui: 'Tuition deadlines', car: 'Career events', well: 'Wellbeing awareness' };
+const MIN = 20;
+
+function seg(a, f, init) {
+  init = init || f.init;
+  const b = BASE[a], yf = YF[f.yr], el = ELIG[init][a];
+  const onb = Math.round(b.onb * yf * el);
+  const seas = f.rng === 'year' ? 1 : SEAS[init][f.rng];
+  const reach = Math.min(1, el * 2);
+  const msgs = Math.round(b.msgs * yf * MSGSH[init] * seas * CATSH[f.cat] * reach);
+  const live = seas > 0 ? 1 : 0;
+  return {
+    inv: Math.round(b.inv * yf * el), onb, act: b.act - (f.yr === '26' ? .06 : 0),
+    wau: Math.round(onb * b.wau * WAUS[f.rng] * (init === 'all' ? 1 : .7) * live * (f.cat === 'all' ? 1 : .55 + CATSH[f.cat])),
+    msgs, resp: Math.max(.1, b.resp + RESPADJ[init] - (f.yr === '26' ? .05 : 0)),
+    res: Math.round(b.res * yf * seas * CATSH[f.cat] * reach * (init === 'all' ? 1 : MSGSH[init] * 3)),
+    rem: b.rem - (f.yr === '26' ? .04 : 0),
+    opt: b.opt + (init === 'well' ? -.004 : 0) + (init === 'car' ? .006 : 0)
+  };
+}
+function total(f, init) {
+  const auds = f.aud === 'all' ? ['stu', 'par'] : [f.aud];
+  const s = auds.map(a => seg(a, f, init));
+  const sum = key => s.reduce((t, x) => t + x[key], 0);
+  const onb = sum('onb');
+  const wavg = key => onb ? s.reduce((t, x) => t + x[key] * x.onb, 0) / onb : 0;
+  return { inv: sum('inv'), onb, wau: sum('wau'), msgs: sum('msgs'), res: sum('res'), act: wavg('act'), resp: wavg('resp'), rem: wavg('rem'), opt: wavg('opt') };
+}
+const n0 = v => Math.round(v).toLocaleString('en-US');
+const pc = v => (v * 100).toFixed(v < .1 ? 1 : 0) + '%';
+const SUP = '<span class="sup" title="Fewer than 20 people: suppressed">Under 20</span>';
+
+const F = { aud: 'all', yr: '27', cat: 'all', rng: 'year', init: 'all' };
+['aud', 'yr', 'cat', 'rng', 'init'].forEach(id => document.getElementById('f-' + id).addEventListener('change', e => { F[id] = e.target.value; renderDash(); }));
+
+function renderDash() {
+  const t = total(F);
+  const small = t.onb < MIN;
+  const kp = [
+    ['Students and families onboarded', small ? SUP : n0(t.onb), small ? '' : 'of ' + n0(t.inv) + ' invited', 1],
+    ['Activation rate', small ? SUP : pc(t.act), 'replied at least once'],
+    ['Weekly active people', small ? SUP : (t.wau < MIN ? SUP : n0(t.wau)), 'average week in range'],
+    ['Proactive messages sent', small ? SUP : n0(t.msgs), 'in date range'],
+    ['Response rate', small ? SUP : pc(t.resp), 'to proactive messages'],
+    ['University resources discovered', small ? SUP : n0(t.res), 'links opened'],
+    ['Reminders completed', small ? SUP : pc(t.rem), 'where people confirmed DONE'],
+    ['Notification opt-out rate', small || t.onb * t.opt < MIN ? SUP : pc(t.opt), 'stopped proactive messages']];
+  document.getElementById('kpis').innerHTML = kp.map(x => '<div class="kpi' + (x[3] ? ' hi' : '') + '"><div class="kl">' + x[0] + '</div><div class="kv">' + x[1] + '</div><div class="ks">' + x[2] + '</div></div>').join('');
+
+  const fs = Object.assign({}, F, { aud: 'stu' }), fp = Object.assign({}, F, { aud: 'par' });
+  const s = total(fs), p = total(fp);
+  const rows = [['Activation', 'act'], ['Response rate', 'resp'], ['Reminders completed', 'rem']];
+  document.getElementById('pair').innerHTML = rows.map(r => '<div><div class="pl">' + r[0] + '</div>' +
+    [['Students', s, ''], ['Parents', p, 'par']].map(x => '<div class="br"><span>' + x[0] + '</span><span class="tr"><span class="fl ' + x[2] + '" style="width:' + (x[1].onb < MIN ? 0 : x[1][r[1]] * 100) + '%"></span></span><span class="v">' + (x[1].onb < MIN ? SUP : pc(x[1][r[1]])) + '</span></div>').join('') + '</div>').join('') +
+    '<p class="empty">Weekly active share: students ' + (s.onb < MIN ? 'suppressed' : pc(s.wau / s.onb)) + ', parents ' + (p.onb < MIN ? 'suppressed' : pc(p.wau / p.onb)) + '.</p>';
+
+  const yf = YF[F.yr], rf = F.rng === 'year' ? 1 : .34;
+  const bars = (el, list) => {
+    const vals = list.filter(x => F.cat === 'all' || x[1] === F.cat).map(x => [x[0], Math.round(((F.aud !== 'par' ? x[2] : 0) + (F.aud !== 'stu' ? x[3] : 0)) * yf * rf)]).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    const mx = Math.max(1, ...vals.map(v => v[1]));
+    document.getElementById(el).innerHTML = vals.length ? vals.map(v => '<div class="br"><span>' + v[0] + '</span><span class="tr"><span class="fl" style="width:' + (v[1] < MIN ? 0 : v[1] / mx * 100) + '%"></span></span><span class="v">' + (v[1] < MIN ? SUP : n0(v[1])) + '</span></div>').join('') : '<p class="empty">No topics in this category.</p>';
+  };
+  bars('needs', [['Tuition and billing', 'dead', 820, 2120], ['Housing and move-in', 'dead', 1490, 1120], ['Orientation', 'events', 1210, 910], ['Course registration', 'acad', 1740, 240], ['Financial aid', 'dead', 1180, 470], ['Parking and transit', 'events', 520, 690], ['Health forms', 'dead', 700, 180], ['Tutoring', 'acad', 640, 40], ['Internships and career fair', 'career', 650, 40], ['Counseling and wellbeing', 'well', 410, 60]]);
+  bars('res', [['Student organizations', 'events', 1540, 30], ['Learning Commons tutoring', 'acad', 1320, 60], ['Career Center', 'career', 1180, 50], ['Advising', 'acad', 1100, 80], ['Financial aid office', 'dead', 840, 610], ['Counseling Center', 'well', 620, 90], ['Family Weekend hub', 'events', 90, 1380]]);
+
+  const halls = [['Birch Hall', 412, .58], ['Cedar Hall', 380, .54], ['Willow Hall', 301, .61], ['Heron House (honors)', 64, .66], ['Lakeside Apartments', 18, .5], ['Commuter students', 940, .47]];
+  document.getElementById('halls').innerHTML = F.aud === 'par'
+    ? '<tbody><tr><td>Residence hall breakdown covers students only. Choose Students or both audiences.</td></tr></tbody>'
+    : '<thead><tr><th>Group</th><th class="n">Onboarded</th><th class="n">Weekly active</th></tr></thead><tbody>' + halls.map(h => { const v = Math.round(h[1] * yf); return '<tr><td>' + h[0] + '</td><td class="n">' + (v < MIN ? SUP : n0(v)) + '</td><td class="n">' + (v < MIN ? SUP : pc(h[2])) + '</td></tr>'; }).join('') + '</tbody>';
+
+  document.getElementById('camps').innerHTML = '<thead><tr><th>Campaign</th><th class="n">Eligible</th><th class="n">Sent</th><th class="n">Response</th><th class="n">Opt-out</th></tr></thead><tbody>' +
+    Object.keys(INAME).map(id => { const c = total(F, id); const sm = c.onb < MIN; return '<tr' + (F.init === id ? ' class="hl"' : '') + '><td>' + INAME[id] + '</td><td class="n">' + (sm ? SUP : n0(c.onb)) + '</td><td class="n">' + (sm ? SUP : n0(c.msgs)) + '</td><td class="n">' + (sm || !c.msgs ? (sm ? SUP : '–') : pc(c.resp)) + '</td><td class="n">' + (sm || c.onb * c.opt < MIN ? SUP : pc(c.opt)) + '</td></tr>'; }).join('') + '</tbody>';
+  drawChart();
+}
+
+/* Weekly engagement model */
+const START = new Date(2027, 5, 7);
+const MS_WK = 7 * 864e5;
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const wk = s => (pd(s) - START) / MS_WK;
+const MILES = [['Orientation', '2027-06-28', 'ori', 1, .3, .45], ['Move-in', '2027-08-16', 'ori', 1, .45, .35], ['Add/drop', '2027-09-03', 'all', 0, .3, .05], ['Midterms', '2027-10-11', 'well', 0, .2, 0], ['Career fair', '2027-10-14', 'car', 0, .3, .02], ['Family Weekend', '2027-10-15', 'fw', 1, .12, .55], ['Plan deadline', '2027-11-15', 'tui', 0, .1, .3], ['Finals', '2027-12-13', 'all', 1, .25, .1], ['Tuition due', '2028-01-05', 'tui', 1, .12, .35], ['Career fair', '2028-02-17', 'car', 0, .28, .02], ['Midterms', '2028-03-06', 'well', 0, .2, 0], ['Commencement', '2028-05-13', 'all', 1, .25, .4]];
+function baseline(w) {
+  if (w < 11) return .3 + w * .02;
+  if (w < 28) return .95;
+  if (w < 31) return .42;
+  if (w >= 40 && w < 42) return .55;
+  if (w >= 50) return .45;
+  return .86;
+}
+function weekly(a, f) {
+  const out = [], onb = BASE[a].onb * YF[f.yr] * ELIG[f.init][a], rate = BASE[a].wau;
+  for (let w = 0; w < 52; w++) {
+    let v = f.init === 'all' ? baseline(w) : .06 * baseline(w);
+    MILES.forEach(m => { if (f.init !== 'all' && m[2] !== f.init) return; const amp = (a === 'stu' ? m[4] : m[5]) * (f.init === 'all' ? 1 : 2.2); v += amp * Math.exp(-((w - wk(m[1])) ** 2) / 1.5); });
+    const val = onb * rate * v * (f.cat === 'all' ? 1 : .55 + CATSH[f.cat]);
+    out.push(val);
+  }
+  return out;
+}
+const RNG = { year: [0, 51], sum: [0, 12], fall: [13, 29], spr: [30, 51] };
+let CH = null;
+function drawChart() {
+  const svg = document.getElementById('chart-svg');
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W) return;
+  const narrow = W < 520;
+  const mL = 46, mR = 12, mT = 40, mB = 28, iw = W - mL - mR, ih = H - mT - mB;
+  const series = [];
+  if (F.aud !== 'par') series.push(['stu', '#1d5fe0', weekly('stu', F)]);
+  if (F.aud !== 'stu') series.push(['par', '#f26b3a', weekly('par', F)]);
+  const mx = Math.max(MIN * 2, ...series.flatMap(s => s[2]));
+  const step = [1, 2, 5].map(x => x * 10 ** Math.floor(Math.log10(mx / 4))).find(x => mx / x <= 5) || 10 ** Math.ceil(Math.log10(mx / 4));
+  const top = Math.ceil(mx / step) * step;
+  const X = w => mL + w / 51 * iw, Y = v => mT + ih - v / top * ih;
+  let h = '';
+  const [r0, r1] = RNG[F.rng];
+  if (F.rng !== 'year') h += '<rect x="' + X(r0) + '" y="' + mT + '" width="' + (X(r1) - X(r0)) + '" height="' + ih + '" fill="#ffc533" opacity=".16"/>';
+  for (let v = 0; v <= top; v += step) h += '<line x1="' + mL + '" x2="' + (W - mR) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (mL - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v >= 1000 ? (v / 1000) + 'k' : v) + '</text>';
+  const months = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May'];
+  months.forEach((m, i) => { if (narrow && i % 2) return; const d = new Date(2027, 5 + i, 1); const w = Math.max(0, (d - START) / MS_WK); h += '<text x="' + X(w) + '" y="' + (H - 8) + '" text-anchor="middle">' + m + '</text>'; });
+  const lab = MILES.filter(m => m[3] && (F.init === 'all' || m[2] === F.init));
+  MILES.filter(m => F.init === 'all' ? m[3] : m[2] === F.init).forEach((m, i) => {
+    const x = X(wk(m[1]));
+    h += '<line x1="' + x + '" x2="' + x + '" y1="' + (mT - 4) + '" y2="' + (mT + ih) + '" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".6"/>';
+    const t = narrow ? m[0].split(' ')[0].slice(0, 6) : m[0];
+    h += '<text x="' + Math.min(W - mR - (narrow ? 22 : 46), Math.max(mL + 20, x)) + '" y="' + (i % 2 ? 28 : 13) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + t + '</text>';
+  });
+  series.forEach(s => {
+    const pts = s[2].map((v, w) => X(w).toFixed(1) + ',' + Y(v).toFixed(1));
+    if (s[0] === 'stu') h += '<path d="M' + X(0) + ',' + Y(0) + 'L' + pts.join('L') + 'L' + X(51) + ',' + Y(0) + 'Z" fill="#1d5fe0" opacity=".14"/>';
+    h += '<path d="M' + pts.join('L') + '" fill="none" stroke="' + s[1] + '" stroke-width="3" stroke-linejoin="round"/>';
+  });
+  h += '<line id="ch-cur" x1="0" x2="0" y1="' + mT + '" y2="' + (mT + ih) + '" stroke="var(--ink)" opacity="0"/>';
+  svg.innerHTML = h;
+  CH = { X, mL, iw, series };
+}
+const chartBox = document.getElementById('chart');
+const chartRO = new ResizeObserver(() => drawChart());
+chartRO.observe(chartBox);
+chartBox.addEventListener('pointermove', e => {
+  if (!CH) return;
+  const r = chartBox.getBoundingClientRect();
+  const w = Math.max(0, Math.min(51, Math.round((e.clientX - r.left - CH.mL) / CH.iw * 51)));
+  const d = new Date(START.getTime() + w * MS_WK);
+  const parts = CH.series.map(s => (s[0] === 'stu' ? 'Students ' : 'Parents ') + (s[2][w] < MIN ? 'under 20' : n0(s[2][w])));
+  document.getElementById('readout').textContent = 'Week of ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · ' + parts.join(' · ');
+  const c = document.getElementById('ch-cur'); if (c) { c.setAttribute('x1', CH.X(w)); c.setAttribute('x2', CH.X(w)); c.setAttribute('opacity', '.35'); }
+});
+
+/* Campaign configuration */
+const CAMPS = [
+  { id: 'ori', name: 'Orientation', date: '2027-06-28', stu: true, par: true, fy: true, n: 3, on: true, leads: [21, 10, 1] },
+  { id: 'fw', name: 'Family Weekend', date: '2027-10-15', stu: false, par: true, fy: false, n: 2, on: true, leads: [25, 14, 2] },
+  { id: 'tui', name: 'Spring tuition deadline', date: '2028-01-05', stu: true, par: true, fy: false, n: 2, on: true, leads: [72, 51, 14] },
+  { id: 'car', name: 'Fall career fair', date: '2027-10-14', stu: true, par: false, fy: false, n: 2, on: true, leads: [10, 1, 0] },
+  { id: 'well', name: 'Midterm support resources', date: '2027-10-11', stu: true, par: false, fy: false, n: 1, on: true, leads: [7, 2, 0] }];
+const RES = ['Learning Commons tutoring', 'Career Center', 'Counseling Center', 'Advising', 'Financial aid office', 'Student organizations', 'Family Weekend hub'];
+const resOn = RES.map(() => true);
+let sel = 0;
+const fmtD = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+function renderCamps() {
+  document.getElementById('clist').innerHTML = CAMPS.map((c, i) => '<button type="button" class="cbtn" id="cb-' + i + '" aria-pressed="' + (i === sel) + '">' + c.name + '<small>' + (c.on ? fmtD(pd(c.date)) : 'Paused') + '</small></button>').join('');
+  CAMPS.forEach((_, i) => document.getElementById('cb-' + i).addEventListener('click', () => { sel = i; renderCamps(); }));
+  const c = CAMPS[sel];
+  document.getElementById('c-date').value = c.date;
+  document.getElementById('c-n').value = String(c.n);
+  ['stu', 'par', 'fy', 'on'].forEach(k => { document.getElementById('c-' + k).checked = c[k]; });
+  const d = pd(c.date);
+  const sends = c.leads.slice(0, c.n).map(l => { const x = new Date(d); x.setDate(x.getDate() - l); return (l ? l + ' days before · ' : 'Day of · ') + fmtD(x); });
+  document.getElementById('c-sends').innerHTML = c.on && (c.stu || c.par) ? sends.map(s => '<li></li>').join('') : '<li>No sends: campaign paused or no audience</li>';
+  if (c.on && (c.stu || c.par)) document.querySelectorAll('#c-sends li').forEach((li, i) => { li.textContent = sends[i]; });
+  const el = (c.stu ? BASE.stu.onb : 0) + (c.par ? BASE.par.onb : 0);
+  const n = Math.round(el * (c.fy ? .3 : 1));
+  document.getElementById('c-elig').textContent = '· ' + (n < MIN ? 'eligible audience under 20' : n0(n) + ' eligible people (illustrative)');
+}
+['stu', 'par', 'fy', 'on'].forEach(k => document.getElementById('c-' + k).addEventListener('change', e => { CAMPS[sel][k] = e.target.checked; renderCamps(); }));
+document.getElementById('c-date').addEventListener('change', e => { if (e.target.value) { CAMPS[sel].date = e.target.value; renderCamps(); } });
+document.getElementById('c-n').addEventListener('change', e => { CAMPS[sel].n = +e.target.value; renderCamps(); });
+document.getElementById('c-inv').addEventListener('change', e => { document.getElementById('c-inv-n').textContent = e.target.checked ? 'One invitation per person, never repeated. Turn off to keep the line school-only.' : 'Off: Larzo will never mention personal Larzo on the Alder Point line.'; });
+document.getElementById('c-freq').addEventListener('input', e => { document.getElementById('c-freq-v').textContent = e.target.value; });
+document.getElementById('c-res').innerHTML = RES.map((r, i) => '<label><input type="checkbox" id="cr-' + i + '" checked>' + r + '</label>').join('');
+RES.forEach((_, i) => document.getElementById('cr-' + i).addEventListener('change', e => { resOn[i] = e.target.checked; }));
+
+/* Personalization preview */
+const PEOPLE = [['Sample: out-of-state parent', 'Shared that they fly in and prefer a walkable hotel'], ['Sample: nearby parent', 'Shared that they live a short drive away'], ['Sample: first-year student', 'Shared an interest in finance'], ['Sample: commuter student', 'Commutes · turned off event texts']];
+const ANN = {
+  fw: ['Family Weekend is Oct 15 to 17. The Lakeview Inn family block closes Sep 30. Events include the deans\' breakfast, Herons club soccer and a lantern walk.', [
+    "Family Weekend is Oct 15 to 17! I remember you wanted to stay walkable to campus. The Lakeview Inn block closes Sep 30. Want a reminder to book? Club soccer plays Saturday at 1.",
+    "Family Weekend is Oct 15 to 17. Since you're a short drive away, no hotel needed. Want me to save the deans' breakfast on Saturday? Lot C parking is free that weekend.",
+    'Your family is welcome at Family Weekend, Oct 15 to 17. Want me to send them the schedule? The Heron Investment Club has an open session Saturday morning.',
+    null]],
+  tui: ['Spring tuition is due Jan 5. Payment plan enrollment closes Nov 15 in the Student Financial Services portal.', [
+    'A quick heads-up: spring tuition is due Jan 5. You mentioned using a payment plan; enrollment closes Nov 15. Want a reminder this weekend?',
+    'Spring tuition is due Jan 5. Are you paying in full or using a payment plan? I can explain both options.',
+    'Spring tuition is due Jan 5. If your family pays, they may need you to add them as an authorized payer in the portal. Want a reminder?',
+    'Spring tuition is due Jan 5. You can check your remaining balance after aid in the official portal. Want the financial aid office hours?']],
+  car: ['The fall Internship and Career Fair is Oct 14 in the Field House, with 80 employers.', [
+    null, null,
+    'The career fair is Oct 14. You mentioned finance: 12 employers there hire for finance, and 5 take first-years. Want a prep plan?',
+    "The career fair is Oct 14, 10am to 3pm in the Field House. Since you commute, Lot C is free for students that day. Want a reminder?"]]
+};
+const NOTE = { fw: [null, null, null, 'No message. This person turned off event texts, and Larzo respects that.'], car: ['No message. This campaign is for students only.', 'No message. This campaign is for students only.', null, null], tui: [null, null, null, null] };
+function renderPers() {
+  const k = document.getElementById('ann-sel').value, a = ANN[k];
+  document.getElementById('ann').innerHTML = '<small>University announcement, written once</small><span></span>';
+  document.querySelector('#ann span').textContent = a[0];
+  document.getElementById('pers').innerHTML = PEOPLE.map((p, i) => '<div class="pc"><b>' + p[0] + '</b><span class="k">' + p[1] + '</span>' + (a[1][i] ? '<div class="msg i" id="pm-' + i + '"></div>' : '<div class="none" id="pm-' + i + '"></div>') + '</div>').join('');
+  PEOPLE.forEach((_, i) => { document.getElementById('pm-' + i).textContent = a[1][i] || NOTE[k][i]; });
+}
+document.getElementById('ann-sel').addEventListener('change', renderPers);
+renderCamps(); renderPers(); renderDash();
+
+/* ---------- Presentation mode ---------- */
+const STRIP = ['Admitted', 'Orientation', 'Move-in', 'Classes', 'Family Weekend', 'Tuition', 'Winter break', 'Graduation'];
+const TOP = (who, date) => '<div class="ptop"><span class="wm"><svg aria-hidden="true"><use href="#lz"/></svg>Larzo</span><span class="who"><b>' + who + '</b>' + (date ? '<span class="dd">Demo date · ' + date + '</span>' : '') + '</span></div>';
+function strip(cur) {
+  const n = STRIP.length, pos = i => (i / (n - 1) * 100);
+  return '<div class="pstrip"><div class="ln"></div><div class="lf" style="width:' + (cur < 0 ? 0 : pos(cur)) + '%"></div>' +
+    STRIP.map((s, i) => '<span class="dt ' + (i < cur ? 'd' : i === cur ? 'c' : '') + '" style="left:' + pos(i) + '%"></span><span class="lb' + (i === cur ? ' c' : '') + '" style="left:' + pos(i) + '%">' + s + '</span>').join('') + '</div>';
+}
+function phoneScene(o) {
+  let th = '';
+  o.msgs.forEach(m => {
+    const [d, text, at] = m;
+    if (d === 'i') th += '<div class="pt" data-from="' + (at - 850) + '" data-to="' + at + '"><i></i><i></i><i></i></div>';
+    if (d === 'l') th += '<div class="pm l" data-at="' + at + '"><span>' + (/^Book a/.test(text) ? 'Official Alder Point site' : 'Larzo page') + '</span><b>' + text + '</b></div>';
+    else th += '<div class="pm ' + d + '" data-at="' + at + '">' + text + '</div>';
+  });
+  return TOP(o.who, o.date) +
+    '<div class="pphone"><div class="pscr"><div class="pbar">' + (o.personal ? '<svg aria-hidden="true" style="color:#1d5fe0"><use href="#lz"/></svg><b>Larzo</b><small>Personal account · separate from Alder Point</small>' : '<svg aria-hidden="true"><use href="#crest"/></svg><b>Alder Point Companion</b><small>Text message · powered by <i>Larzo</i></small>') + '</div><div class="pth">' + th + '</div></div></div>' +
+    '<div class="pcap"><div class="ml">' + o.ml + '</div><h2>' + o.h + '</h2><p>' + o.p + '</p><div class="ptags">' +
+      (o.b ? '<div><span class="pill b">Larzo today</span>' + o.b + '</div>' : '') + (o.pr ? '<div><span class="pill p">Proposed</span>' + o.pr + '</div>' : '') + '</div></div>' +
+    '<div class="pcards">' + o.cards.map(c => '<div class="pk ' + c[0] + '" data-at="' + c[1] + '"><small>' + c[2] + '</small>' + c[3] + '</div>').join('') + '</div>' + strip(o.st);
+}
+const KPI_P = [['Students and families onboarded', 6550, 0, 1], ['Activation rate', 83, 1], ['Weekly active people', 3500, 0], ['Response rate to proactive messages', 51, 1]];
+function dashScene() {
+  const f = { aud: 'all', yr: '27', cat: 'all', rng: 'year', init: 'all' };
+  const W = 860, H = 260, s = weekly('stu', f), p = weekly('par', f), mx = Math.max(...s, ...p) * 1.08;
+  const X = w => 10 + w / 51 * (W - 20), Y = v => 30 + (H - 60) - v / mx * (H - 60);
+  const path = a => 'M' + a.map((v, w) => X(w).toFixed(1) + ',' + Y(v).toFixed(1)).join('L');
+  let ms = '';
+  MILES.filter(m => m[3]).forEach((m, i) => { const x = X(wk(m[1])); ms += '<line x1="' + x + '" x2="' + x + '" y1="26" y2="' + (H - 30) + '" stroke="#c5cbd8" stroke-dasharray="2 5"/><text x="' + Math.min(W - 70, Math.max(50, x)) + '" y="' + (i % 2 ? 22 : 9) + '" text-anchor="middle" style="font-weight:700;fill:#0e1525">' + m[0] + '</text>'; });
+  ['Jun', 'Aug', 'Oct', 'Dec', 'Feb', 'Apr'].forEach((m, i) => { const d = new Date(2027, 5 + i * 2, 1); ms += '<text x="' + X(Math.max(0, (d - START) / MS_WK)) + '" y="' + (H - 6) + '" text-anchor="middle">' + m + '</text>'; });
+  const needs = [['Tuition and billing', 2940], ['Housing and move-in', 2610], ['Orientation', 2120], ['Course registration', 1980], ['Financial aid', 1650]];
+  return TOP('University · Alder Point staff', '') +
+    '<div class="pfull"><div class="pcap"><div class="ml">The university view</div><h2>Alder Point sees what is working, not what is said.</h2><p>Approved, aggregated metrics only, with groups under 20 people suppressed.</p><span class="pbadge">Illustrative data · Proposed</span></div>' +
+    '<div class="pdash"><div class="row">' + KPI_P.map((k, i) => '<div class="kpi' + (k[3] ? ' hi' : '') + '"><div class="kl">' + k[0] + '</div><div class="kv" data-count="' + k[1] + '" data-cat="' + (700 + i * 250) + '" data-pct="' + k[2] + '">0</div></div>').join('') + '</div>' +
+    '<div class="lower"><div class="box"><h3>Weekly active people across the academic year</h3><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">' + ms +
+      '<path d="' + path(s) + '" fill="none" stroke="#1d5fe0" stroke-width="4" pathLength="1" stroke-dasharray="1" data-draw="2000" data-len="2600"/>' +
+      '<path d="' + path(p) + '" fill="none" stroke="#f26b3a" stroke-width="4" pathLength="1" stroke-dasharray="1" data-draw="2400" data-len="2600"/></svg>' +
+      '<div class="legend" style="font-size:16px;margin:4px 0 0"><span><i style="background:#1d5fe0"></i>Students</span><span><i style="background:#f26b3a"></i>Parents</span></div></div>' +
+    '<div class="box"><h3>Top information needs</h3><div class="bars">' + needs.map((n, i) => '<div class="br"><span>' + n[0] + '</span><span class="tr"><span class="fl" data-grow="' + (n[1] / 2940 * 100) + '" data-gat="' + (5200 + i * 200) + '" style="width:0"></span></span><span class="v">' + n0(n[1]) + '</span></div>').join('') + '</div></div></div></div>' +
+    '<div class="pnever" data-at="8200"><b>Never shared with the university:</b> private conversations · personal memories · any one person\'s activity</div></div>';
+}
+function persScene() {
+  const a = ANN.fw;
+  const cards = [[0, a[1][0]], [1, a[1][1]], [2, a[1][2]], [3, null]];
+  return TOP('University · one announcement', '') +
+    '<div class="pfull"><div class="pcap"><div class="ml">Write once</div><h2>One announcement. A personal message for each person.</h2><p>Previewed here with sample profiles. Real messages are tailored inside each private space; the university sees totals, never messages.</p><span class="pbadge">Proposed · sample profiles</span></div>' +
+    '<div class="ppers"><div class="ann pfade" data-at="500"><small>Alder Point announcement</small>Family Weekend is Oct 15 to 17. The hotel block closes Sep 30.</div><div class="pplist">' +
+    cards.map((c, i) => '<div class="ppc" data-at="' + (1700 + i * 1300) + '"><b>' + PEOPLE[c[0]][0] + '</b><span class="k">' + PEOPLE[c[0]][1] + '</span>' + (c[1] ? '<div class="pm i on">' + c[1] + '</div>' : '<div class="none">No message. Event texts are turned off.</div>') + '</div>').join('') + '</div></div></div>';
+}
+const SCENES = [
+  { d: 4500, html: () => '<div class="ptitle"><div><h1>Every student and family gets a <em>personal university companion.</em></h1><p class="sub">Proactive, personal, by text. From admission to graduation.</p><div class="co"><svg aria-hidden="true"><use href="#crest"/></svg><span>Alder Point University</span><span>×</span><span class="wm"><svg aria-hidden="true"><use href="#lz"/></svg>Larzo</span></div></div>' +
+      '<div class="art"><div class="bub a pfade" data-at="600">Orientation is three weeks away. Booked your hotel yet?</div><div class="bub b pfade" data-at="1700">Not yet. Remind me Saturday.</div><div class="bub c pfade" data-at="2800">Done. I\'ll remember you want somewhere walkable.</div></div>' +
+      '<p class="note">Interactive concept. Alder Point University is fictional. All university information and metrics are illustrative.</p></div>' },
+  { d: 14000, html: () => phoneScene({ who: 'Parent · Maria Okafor', date: 'Mon, Jun 7, 2027', ml: 'June · Orientation', h: 'It reaches out first.', p: 'Three weeks before orientation, Larzo texts Maria directly. Not a mass email.', b: 'Text conversation · reminders · memory', pr: "Alder Point's orientation calendar", st: 1,
+      msgs: [['i', "Welcome to the Alder Point family, Maria! Daniel's orientation session is Mon, Jun 28, check-in at 11am. Have you booked your accommodation yet?", 1200], ['o', 'No, I keep forgetting.', 3600], ['i', 'When would you like me to remind you? I can also make a checklist of everything you need.', 5300], ['o', 'Remind me Saturday, and a checklist please. Somewhere walkable.', 7500], ['i', "Done. I'll text you Saturday at 9am. Here's your orientation checklist:", 9300], ['l', "Daniel's orientation checklist", 10500]],
+      cards: [['mem', 8100, 'Larzo remembers', 'Prefers a hotel walkable to campus'], ['rem', 9500, 'Reminder set', 'Sat, Jun 12 at 9am · book a hotel'], ['rem', 10800, 'Checklist shared', 'Hotel · registration · travel · parking · documents · questions']] }) },
+  { d: 10500, html: () => phoneScene({ who: 'Parent · Maria Okafor', date: 'Wed, Aug 4, 2027', ml: 'August · Move-in', h: 'It sends the link and helps plan.', p: "Move-in runs Monday to Thursday. Larzo sends the booking link, then suggests hotels from Alder Point's nearby list.", b: 'Reminders · memory · recommendations', pr: "Move-in schedule and Alder Point's hotel list", st: 2,
+      msgs: [['i', "Move-in runs Monday to Thursday, Aug 16 to 19. Have you booked Daniel's move-in slot yet? Here's the link:", 900], ['l', 'Book a move-in slot', 2300], ['o', 'Booked Tuesday at 2pm! Where should we stay?', 4200], ['i', 'Since you like walkable: Lakeview Inn is a 10-minute walk to campus, from $149. Alder Point Lodge is a 15-minute walk, from $129.', 6000], ['o', 'Lakeview Inn. Remind me to book tonight.', 8300], ['i', "Done. I'll text you at 8pm.", 9500]],
+      cards: [['mem', 4600, 'Larzo remembers', 'Move-in slot: Tue, Aug 17 at 2pm'], ['rec', 6300, 'Recalled from June', 'Wants a hotel walkable to campus'], ['rem', 9700, 'Reminder set', 'Tonight at 8pm · book Lakeview Inn']] }) },
+  { d: 11000, html: () => phoneScene({ who: 'Parent · Maria Okafor', date: 'Mon, Sep 20, 2027', ml: 'September · Family Weekend', h: 'It remembers.', p: "Months later, Larzo recalls Maria's hotel preference and Daniel's interests.", b: 'Memory across months · saved plans', pr: 'Family Weekend events and hotel block', st: 4,
+      msgs: [['i', 'Family Weekend is Oct 15 to 17! I remember you wanted to stay walkable to campus. Want a reminder to book before hotels fill?', 900], ['o', 'Yes. Also, what events are happening?', 3600], ['i', "Picked for you and Daniel: deans' breakfast Sat 9am, Herons club soccer Sat 1pm, lantern walk Sat 8pm. Save any?", 5600], ['o', 'Save the soccer game and the lantern walk.', 8000], ['i', 'Saved to your plans.', 9300]],
+      cards: [['rec', 1500, 'Recalled from June', 'Wants a hotel walkable to campus'], ['rem', 4200, 'Reminder set', 'Thu, Sep 23 at 8pm · book a walkable hotel'], ['mem', 9500, 'Plans saved', 'Soccer Sat 1pm · Lantern walk Sat 8pm']] }) },
+  { d: 12000, html: () => phoneScene({ who: 'Student · Priya', date: 'Tue, Sep 7, 2027', ml: 'September · Student', h: 'Students get their own companion.', p: 'Priya mentions an interest once. Larzo brings it back when it matters. Her account is separate from her parents\'.', b: 'Memory · reminders', pr: 'Alder Point clubs and career events', st: 3,
+      msgs: [['o', "I'm interested in finance but haven't joined any clubs yet.", 600], ['i', "Good to know. I'll keep an eye out for you.", 2100], ['g', 'Two weeks later', 3500], ['i', 'You mentioned finance. The Heron Investment Club has an info session Thursday at 6pm, and a career workshop Tuesday. Want to know more?', 4900], ['o', 'Yes! Remind me Thursday.', 7600], ['i', "Done. I'll text you Thursday at 5pm.", 9000]],
+      cards: [['mem', 1300, 'Larzo remembers', 'Interested in finance; no club yet'], ['rec', 5400, 'Recalled two weeks later', 'Finance interest → two matching events'], ['rem', 9200, 'Reminder set', 'Thu, Sep 23 at 5pm · info session']] }) },
+  { d: 10000, html: () => phoneScene({ who: 'Student · Priya', date: 'Wed, Oct 20, 2027', ml: 'October · A tough week', h: 'It helps, and knows its limits.', p: 'Larzo helps Priya order her week and points her to campus support. It is not counseling, advising or an emergency service.', b: 'Conversation · planning', pr: 'Alder Point support resources', st: 3,
+      msgs: [['o', "I'm feeling overwhelmed with everything this week.", 500], ['i', "Let's sort it together. What's on your plate?", 1900], ['o', 'Econ set Thursday, chem lab Friday, and a club meeting.', 3200], ['i', 'Tonight: the econ set, it\'s due first. Thursday: the lab report, with tutors in the Learning Commons 2 to 6pm. Ask someone to co-lead the meeting.', 5000], ['i', 'If the stress keeps building, the Counseling Center has free walk-in hours weekdays 10 to 4.', 7400]],
+      cards: [['mem', 5300, 'This week', 'Econ set tonight · lab report Thu · co-lead the meeting'], ['priv', 7700, 'Pointed to campus support', 'Learning Commons · Counseling Center']] }) },
+  { d: 12000, html: dashScene },
+  { d: 8500, html: persScene },
+  { d: 7500, html: () => '<div class="pclose"><div class="big"><svg aria-hidden="true"><use href="#lz"/></svg>Larzo</div><p class="v pfade" data-at="700">From admission to graduation, a companion that understands your university journey.</p>' +
+      '<div class="cols pfade" data-at="2000"><div class="a"><b>Larzo today</b>Text message companion · persistent memory · reminders and follow-up · everyday personal help</div><div class="b"><b>School edition · proposed</b>School-approved content only · university knowledge layer · campaigns · aggregated dashboard · privacy controls</div><div class="c"><b>Personal Larzo · optional</b>Everyday help in a separate account, directly with Larzo, only if a family or student opts in</div></div>' +
+      '<p class="fp pfade" data-at="3200">Interactive concept. Alder Point University is fictional. All university information and metrics are illustrative.</p></div>' }
+];
+const STARTS = []; let TOTAL = 0;
+SCENES.forEach(s => { STARTS.push(TOTAL); TOTAL += s.d; });
+
+const pres = document.getElementById('pres'), pstage = document.getElementById('pstage'), pwrap = document.getElementById('pwrap');
+const pPlay = document.getElementById('p-play'), pSeek = document.getElementById('p-seek'), pTime = document.getElementById('p-time');
+let pt = 0, pOn = false, pLast = 0, pScene = -1, pRaf = 0;
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => 1 - (1 - v) ** 3;
+const mmss = ms => Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0');
+function pRender() {
+  let i = SCENES.length - 1;
+  while (i > 0 && pt < STARTS[i]) i--;
+  if (i !== pScene) { pScene = i; pstage.innerHTML = '<div class="ps">' + SCENES[i].html() + '</div>'; }
+  const L = pt - STARTS[i], root = pstage;
+  root.querySelectorAll('[data-at]').forEach(e => e.classList.toggle('on', L >= +e.dataset.at));
+  root.querySelectorAll('[data-from]').forEach(e => e.classList.toggle('on', L >= +e.dataset.from && L < +e.dataset.to));
+  root.querySelectorAll('[data-count]').forEach(e => { const v = +e.dataset.count * ease(clamp((L - +e.dataset.cat) / 1300)); e.textContent = e.dataset.pct === '1' ? Math.round(v) + '%' : n0(v); });
+  root.querySelectorAll('[data-draw]').forEach(e => { e.style.strokeDashoffset = 1 - ease(clamp((L - +e.dataset.draw) / +e.dataset.len)); });
+  root.querySelectorAll('[data-grow]').forEach(e => { e.style.width = (+e.dataset.grow * ease(clamp((L - +e.dataset.gat) / 900))) + '%'; });
+  const th = root.querySelector('.pth');
+  if (th && th.dataset.h !== String(th.scrollHeight)) { th.dataset.h = th.scrollHeight; th.scrollTo({ top: th.scrollHeight, behavior: REDUCE || !pOn ? 'auto' : 'smooth' }); }
+  pSeek.value = Math.round(pt / TOTAL * 1000);
+  pTime.textContent = mmss(pt) + ' / ' + mmss(TOTAL);
+}
+function pTick(ts) {
+  if (!pOn) return;
+  if (pLast) pt += ts - pLast;
+  pLast = ts;
+  if (pt >= TOTAL) { pt = TOTAL - 1; pSet(false); }
+  pRender();
+  if (pOn) pRaf = requestAnimationFrame(pTick);
+}
+function pSet(on) {
+  pOn = on; pLast = 0; pPlay.textContent = on ? 'Pause' : (pt >= TOTAL - 1 ? 'Replay' : 'Play');
+  cancelAnimationFrame(pRaf);
+  if (on) { if (pt >= TOTAL - 1) { pt = 0; pScene = -1; } pRaf = requestAnimationFrame(pTick); }
+}
+function pFit() {
+  const r = pwrap.getBoundingClientRect();
+  const s = Math.min(r.width / 1600, r.height / 900);
+  pstage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+const presRO = new ResizeObserver(pFit);
+presRO.observe(pwrap);
+pPlay.addEventListener('click', () => pSet(!pOn));
+document.getElementById('p-restart').addEventListener('click', () => { pt = 0; pScene = -1; pRender(); pSet(true); });
+pSeek.addEventListener('input', () => { pt = pSeek.value / 1000 * TOTAL; pRender(); });
+document.getElementById('p-full').addEventListener('click', () => { try { if (document.fullscreenElement) document.exitFullscreen(); else pres.requestFullscreen().catch(() => {}); } catch (e) {} });
+let idleT = 0;
+pres.addEventListener('pointermove', () => { pres.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (pOn && document.fullscreenElement) pres.classList.add('idle'); }, 2200); });
+document.addEventListener('keydown', e => {
+  if (pres.hidden || e.target.closest('input,select,textarea')) return;
+  if (e.key === ' ') { e.preventDefault(); pSet(!pOn); }
+  else if (e.key === 'r' || e.key === 'R') { pt = 0; pScene = -1; pRender(); pSet(true); }
+  else if (e.key === 'f' || e.key === 'F') document.getElementById('p-full').click();
+  else if (e.key === 'Escape' && !document.fullscreenElement) location.hash = '#parent';
+});
+
+/* ---------- Routing ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  const v = ['parent', 'student', 'university', 'present'].includes(h) ? h : 'parent';
+  ['parent', 'student', 'university'].forEach(x => { document.getElementById('v-' + x).hidden = x !== v; });
+  ['parent', 'student', 'university', 'present'].forEach(x => { const a = document.getElementById('nav-' + x); if (x === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'present') { pres.hidden = false; document.body.style.overflow = 'hidden'; pFit(); pt = 0; pScene = -1; pRender(); pSet(!REDUCE); }
+  else { if (!pres.hidden) { pSet(false); pres.hidden = true; document.body.style.overflow = ''; } if (v === 'university') drawChart(); }
+}
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
