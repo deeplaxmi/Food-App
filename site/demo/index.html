@@ -106,6 +106,11 @@ main{padding-top:clamp(22px,3.5vw,40px);padding-bottom:40px}
 .msg{max-width:84%;padding:8px 13px;border-radius:19px;font-size:15px;line-height:1.38;animation:pop .28s ease-out;white-space:pre-line}
 .msg.i{align-self:flex-start;background:var(--in);border-bottom-left-radius:6px}
 .msg.o{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.hof{align-self:flex-start;max-width:88%;border:1.5px solid var(--teal);border-radius:16px;overflow:hidden;animation:pop .28s ease-out;background:var(--bg);font-size:13px}
+.hof .hh{background:var(--teal);color:#fff;font-weight:700;font-size:12px;padding:6px 12px}
+.hof dl{margin:0;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.hof dt{font-weight:700;color:var(--soft)}.hof dd{margin:0}
+.hof .no{border-top:1px dashed var(--line);padding:6px 12px;color:var(--soft)}
 .lnk{align-self:flex-start;max-width:84%;border:1px solid var(--line);border-radius:16px;overflow:hidden;animation:pop .28s ease-out;background:var(--bg)}
 .lnk div{padding:8px 12px}
 .lnk b{display:block;font-size:14px}
@@ -458,7 +463,7 @@ footer strong{color:var(--ink)}
       <div class="uhead">
         <div>
           <h1 id="h-uni">What Alder Point sees</h1>
-          <p class="lede">Approved, aggregated engagement only. Groups smaller than 20 people are suppressed. Individual conversations are not shown to university staff; the university sees totals.</p>
+          <p class="lede">Approved, aggregated engagement only. Groups smaller than 20 people are suppressed. University staff do not have access to individual conversations. When a question requires assistance from a university office, Larzo can offer to connect the person with the appropriate team and, with their permission, share the relevant question and context.</p>
         </div>
         <span class="pill p" style="font-size:14px;padding:6px 14px">Proposed for universities · illustrative data</span>
       </div>
@@ -501,7 +506,7 @@ footer strong{color:var(--ink)}
               <label><input type="checkbox" id="c-fy">First-years only</label>
               <label><input type="checkbox" id="c-on">Campaign active</label>
             </div></div>
-            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Approved sources for this campaign</h3><div class="checks"><label><input type="checkbox" checked>Academic and events calendar</label><label><input type="checkbox" checked>Family Weekend page</label><label><input type="checkbox" checked>Parking and visitor information</label><label><input type="checkbox" checked>Alder Point's list of nearby hotels</label><label><input type="checkbox" checked>If Larzo isn't sure, hand off to the Parent &amp; Family office</label></div><p class="empty">Larzo answers only from sources Alder Point approves, with a link to the official page. No ads or outside offers.</p></div>
+            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Approved sources for this campaign</h3><div class="checks"><label><input type="checkbox" checked>Academic and events calendar</label><label><input type="checkbox" checked>Family Weekend page</label><label><input type="checkbox" checked>Parking and visitor information</label><label><input type="checkbox" checked>Alder Point's list of nearby hotels</label><label><input type="checkbox" checked>If Larzo isn't sure, offer to connect the person with the Parent &amp; Family office</label></div><p class="empty">Larzo answers only from sources Alder Point approves, with a link to the official page. No ads or outside offers.</p></div>
             <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Planned sends <small style="font-weight:500;color:var(--soft)" id="c-elig"></small></h3><ul class="sends" id="c-sends"></ul></div>
             <label class="f full">Most proactive messages per person each week: <b id="c-freq-v" style="color:var(--ink)">2</b><input type="range" id="c-freq" min="1" max="4" value="2"></label>
             <div class="full"><h3 style="font-size:15px;margin-bottom:6px">University resources Larzo may point to</h3><div class="checks" id="c-res"></div></div>
@@ -520,10 +525,14 @@ footer strong{color:var(--ink)}
 
       <div class="two" style="margin-top:14px">
         <div class="card"><h3>What Alder Point sees</h3><ul class="ticks">
-          <li>Aggregated, approved engagement metrics</li><li>Totals with groups under 20 people suppressed</li><li>Which university resources were opened, in total</li><li>Campaign delivery, response and opt-out rates</li></ul></div>
+          <li>Aggregated, approved engagement metrics</li><li>Totals with groups under 20 people suppressed</li><li>Which university resources were opened, in total</li><li>Campaign delivery, response and opt-out rates</li><li>A question a person chooses to send to an office, through a hand-off</li></ul></div>
         <div class="card"><h3>What university staff don't see</h3><ul class="ticks no">
           <li>Individual conversations with Larzo</li><li>What Larzo remembers about each person, such as travel plans</li><li>Any one person's activity or messages</li><li>A student's information, to a parent, unless the student chooses</li><li>Personal email, calendar, credentials, payments or documents</li></ul></div>
       </div>
+      <div class="card" style="margin-top:14px"><h3>Hand-offs to university staff <span class="pill p">Proposed</span></h3>
+        <p style="margin:0 0 10px">University staff do not have access to individual conversations. When a question requires assistance from a university office, Larzo can offer to connect the person with the appropriate team and, with their permission, share the relevant question and context.</p>
+        <ul class="ticks"><li><span><b>Human escalation.</b> Larzo knows when to stop and send someone to a person, so it complements staff rather than replacing them.</span></li><li><span><b>Consent.</b> The student or parent sees exactly what would be shared and decides whether to send it.</span></li><li><span><b>Data minimization.</b> Only the relevant question and context are shared, not the person's conversation history.</span></li></ul>
+        <p class="empty" style="margin-top:8px">Try it in the Student view: December · Bill question.</p></div>
     </section>
   </div>
 </main>
@@ -570,13 +579,13 @@ footer strong{color:var(--ink)}
       <h3 style="margin-bottom:6px">Alder Point controls what Larzo says</h3>
       <p class="lede" style="margin:0 0 14px">Larzo is a channel for the university's own information, not a new voice. Every answer comes from content Alder Point approves, and the university decides what goes out, to whom and how often.</p>
       <div class="bp">
-        <div class="prop"><h3><span class="pill p">Proposed</span>University controls</h3><ul class="ticks"><li>Approved sources only: calendar, web pages, resources and links the university chooses</li><li>Every answer links to the official page; when Larzo isn't sure, it hands off to the right office</li><li>The university sets topics, campaigns, timing, frequency, tone and branding</li><li>Off-campus suggestions, such as hotels, come only from the university's own list</li><li>Content updates take effect right away; no ads, outside offers or other promotions</li><li>An administrator dashboard with aggregated data and small-cohort suppression</li></ul></div>
+        <div class="prop"><h3><span class="pill p">Proposed</span>University controls</h3><ul class="ticks"><li>Approved sources only: calendar, web pages, resources and links the university chooses</li><li>Every answer links to the official page; when Larzo isn't sure, it offers to connect the person with the right office instead of guessing</li><li>The university sets topics, campaigns, timing, frequency, tone and branding</li><li>Off-campus suggestions, such as hotels, come only from the university's own list</li><li>Content updates take effect right away; no ads, outside offers or other promotions</li><li>An administrator dashboard with aggregated data and small-cohort suppression</li></ul></div>
         <div><h3><span class="pill b">Larzo today</span>What powers it</h3><ul class="ticks"><li>Two-way text message conversations</li><li>Memory of each person's details, which they can view or delete</li><li>Reminders and follow-up days or weeks later</li><li>Proactive messages, before a deadline</li></ul></div>
       </div>
     </div>
     <div>
       <h3 style="margin-bottom:10px">Privacy and trust</h3>
-      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate conversations with Larzo</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Larzo uses only university-approved content, with no ads or outside offers</li><li style="margin-bottom:7px">Approved university content and each person's details are stored separately</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
+      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate conversations with Larzo</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Larzo uses only university-approved content, with no ads or outside offers</li><li style="margin-bottom:7px">Approved university content and each person's details are stored separately</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">When an office needs to help, Larzo asks permission first and shares only the relevant question and context</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
     </div>
     <p class="vision">From admission to graduation, a companion that understands your university journey.</p>
   </div>
@@ -839,7 +848,29 @@ const STUDENT = { key: 'student', who: 'Priya', line: 'Alder Point Companion', s
       ['l', "Ask about ACCT 101, Intro to Financial Accounting, and ECON 102, Microeconomics. Both count toward the finance minor. Advising slots fill the week before, so I'd book this week."],
       ['u', [['Remind me tomorrow.']]],
       ['rem', 'Tue, Nov 2 · 10:00am', 'Book advising to clear the registration hold'],
-      ['l', 'Done.']] }
+      ['l', 'Done.']] },
+  { m: 'December', label: 'Bill question', date: 'Mon, Dec 6, 2027',
+    built: 'Conversation, reminders', prop: 'Hand-off to university offices, with consent',
+    old: 'Searching the website for the right office, then explaining the question from the start.',
+    neu: "Says it can't see Priya's bill, and with her permission passes only the question to the Bursar's Office.",
+    pages: {},
+    steps: [
+      ['l', 'Reminder: spring tuition is due Wed, Jan 5. Your bill is in the Student Financial Services portal.'],
+      ['u', [["Why is my spring bill $1,240 higher than fall?"]]],
+      ['l', "I can't see your student account, so I can't tell you why it changed, and I don't want to guess. The Bursar's Office can look at it with you. Want me to connect you?"],
+      ['u', [['Yes, connect me.', [
+          ['l', "Here's what I'd send. Nothing else from our conversations is included."],
+          ['handoff', "Bursar's Office", 'Why is my spring bill $1,240 higher than fall?', 'First-year student · spring 2028 bill · due Wed, Jan 5', 'other conversations, interests, reminders'],
+          ['u', [['Send it.', [
+              ['l', "Sent. The Bursar's Office will reply by email, usually within 2 business days. If you'd rather talk, they're in Alder Hall 110, weekdays 9 to 5."],
+              ['rem', 'Thu, Dec 9 · 10:00am', "Check for a reply from the Bursar's Office"],
+              ['l', "I'll check in Thursday in case you haven't heard back."]]],
+            ["Don't send it.", [
+              ['l', "OK, nothing was shared. You can reach the Bursar's Office directly:"],
+              ['link', "Bursar's Office", 'alderpoint.edu/bursar · (555) 010-2200', true]]]]]]],
+        ["No thanks, I'll call them.", [
+          ['l', "Sure. Bursar's Office: (555) 010-2200, Alder Hall 110, weekdays 9 to 5."],
+          ['link', "Bursar's Office", 'alderpoint.edu/bursar', true]]]]]] }
 ]};
 
 /* ---------- Conversation engine ---------- */
@@ -945,6 +976,13 @@ function mountStory(P) {
       } else if (t === 'page') { const p = sc.pages[s[1]]; page = { type: p.type, title: p.title, items: p.items.map(x => Object.assign([...x], {})) }; renderPage(); }
       else if (t === 'save') { s[1].forEach(i => { page.items[i].saved = true; }); renderPage(); }
       else if (t === 'gap') { add('gap', s[1]); await wait(700); }
+      else if (t === 'handoff') {
+        const d = add('hof'); d.innerHTML = '<div class="hh"></div><dl></dl><div class="no"></div>';
+        d.querySelector('.hh').textContent = 'Shared only if you say yes · to ' + s[1];
+        const dl = d.querySelector('dl'); [['Question', s[2]], ['Context', s[3]]].forEach(([k, v]) => { const a = document.createElement('dt'); a.textContent = k; const b = document.createElement('dd'); b.textContent = v; dl.append(a, b); });
+        d.querySelector('.no').textContent = 'Not shared: ' + s[4];
+        await wait(400);
+      }
       else if (t === 'end') return 'end';
       else if (t === 'switch') {
         await wait(500); if (r.t !== tok) return false;
@@ -1253,7 +1291,7 @@ function dashScene() {
       '<path d="' + path(p) + '" fill="none" stroke="#f26b3a" stroke-width="4" pathLength="1" stroke-dasharray="1" data-draw="2400" data-len="2600"/></svg>' +
       '<div class="legend" style="font-size:16px;margin:4px 0 0"><span><i style="background:#1d5fe0"></i>Students</span><span><i style="background:#f26b3a"></i>Parents</span></div></div>' +
     '<div class="box"><h3>Top information needs</h3><div class="bars">' + needs.map((n, i) => '<div class="br"><span>' + n[0] + '</span><span class="tr"><span class="fl" data-grow="' + (n[1] / 2940 * 100) + '" data-gat="' + (5200 + i * 200) + '" style="width:0"></span></span><span class="v">' + n0(n[1]) + '</span></div>').join('') + '</div></div></div></div>' +
-    '<div class="pnever" data-at="8200"><b>Not shown to university staff:</b> individual conversations · each person\'s details · any one person\'s activity</div></div>';
+    '<div class="pnever" data-at="8200"><b>Not shown to university staff:</b> individual conversations · each person\'s details. Hand-offs to an office share only the question, with permission.</div></div>';
 }
 function persScene() {
   const a = ANN.fw;
