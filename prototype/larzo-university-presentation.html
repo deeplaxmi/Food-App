@@ -439,14 +439,14 @@ footer strong{color:var(--ink)}
     </section>
     <section class="view" id="v-student" aria-labelledby="h-student" hidden>
       <h1 id="h-student">Priya's first year, from yes to finals</h1>
-      <p class="lede">Priya was just admitted. She has her own private Larzo account, separate from any parent's. Tap a reply to text as Priya, or press Play.</p>
+      <p class="lede">Priya was just admitted. She has her own Alder Point conversation with Larzo, separate from any parent's. Tap a reply to text as Priya, or press Play.</p>
       <div id="student-mount"></div>
     </section>
     <section class="view" id="v-university" aria-labelledby="h-uni" hidden>
       <div class="uhead">
         <div>
           <h1 id="h-uni">What Alder Point sees</h1>
-          <p class="lede">Approved, aggregated engagement only. Groups smaller than 20 people are suppressed. Private conversations and personal memories are not shared with the university.</p>
+          <p class="lede">Approved, aggregated engagement only. Groups smaller than 20 people are suppressed. Individual conversations are not shown to university staff; the university sees totals.</p>
         </div>
         <span class="pill p" style="font-size:14px;padding:6px 14px">Proposed for universities · illustrative data</span>
       </div>
@@ -498,7 +498,7 @@ footer strong{color:var(--ink)}
       </div>
 
       <h2 style="margin-top:34px">One announcement, personalized</h2>
-      <p class="lede">The university writes one announcement and previews it against sample profiles it sets up. For real recipients, Larzo tailors the message inside each person's private space, using only what that person chose to share. Alder Point sees delivery and response totals, never the messages real people receive.</p>
+      <p class="lede">The university writes one announcement and previews it against sample profiles it sets up. For real recipients, Larzo tailors the message to each person using what they've told Larzo about their university plans, such as travel or move-in. Alder Point sees delivery and response totals, not each person's messages.</p>
       <div class="card" style="margin-top:14px">
         <div class="ctl" style="margin-bottom:12px"><label class="f" style="display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft);min-width:260px">Announcement<select id="ann-sel"><option value="fw">Family Weekend</option><option value="tui">Spring tuition deadline</option><option value="car">Fall career fair</option></select></label></div>
         <div class="ann" id="ann"></div>
@@ -509,8 +509,8 @@ footer strong{color:var(--ink)}
       <div class="two" style="margin-top:14px">
         <div class="card"><h3>What Alder Point sees</h3><ul class="ticks">
           <li>Aggregated, approved engagement metrics</li><li>Totals with groups under 20 people suppressed</li><li>Which university resources were opened, in total</li><li>Campaign delivery, response and opt-out rates</li></ul></div>
-        <div class="card"><h3>What stays in a person's private space</h3><ul class="ticks no">
-          <li>Personal conversations and personal memories</li><li>Any one person's activity or messages</li><li>A student's information, to a parent, unless the student chooses</li><li>Personal email, calendar, credentials, payments or documents</li></ul></div>
+        <div class="card"><h3>What university staff don't see</h3><ul class="ticks no">
+          <li>Individual conversations with Larzo</li><li>What Larzo remembers about each person, such as travel plans</li><li>Any one person's activity or messages</li><li>A student's information, to a parent, unless the student chooses</li><li>Personal email, calendar, credentials, payments or documents</li></ul></div>
       </div>
     </section>
   </div>
@@ -564,7 +564,7 @@ footer strong{color:var(--ink)}
     </div>
     <div>
       <h3 style="margin-bottom:10px">Privacy and trust</h3>
-      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate, private accounts</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Larzo uses only university-approved content, with no ads or outside offers</li><li style="margin-bottom:7px">University content and personal memories are kept logically separate</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
+      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate conversations with Larzo</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Larzo uses only university-approved content, with no ads or outside offers</li><li style="margin-bottom:7px">Approved university content and each person's details are stored separately</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
     </div>
     <p class="vision">From admission to graduation, a companion that understands your university journey.</p>
   </div>
@@ -857,7 +857,7 @@ function mountStory(P) {
   const LARZO_BAR = '<svg class="lzi" role="img" aria-label="Larzo"><use href="#lz"/></svg><b>Larzo</b><small>Personal account · separate from Alder Point</small>';
   function setBar(personal) {
     $('pbar').innerHTML = personal ? LARZO_BAR : SCHOOL_BAR;
-    $('memk').textContent = personal ? 'personal account, separate from Alder Point' : 'private to ' + P.who + ', who can view or delete it';
+    $('memk').textContent = personal ? 'personal account, separate from Alder Point' : 'visible to ' + P.who + ', who can view or delete it';
   }
 
   $('tl').innerHTML = P.scenes.map((s, i) => '<li><button type="button" class="tlb" id="' + k + '-tl-' + i + '"><span class="tm">' + s.m + '</span><span class="tn">' + s.label + '</span></button></li>').join('');
@@ -892,7 +892,7 @@ function mountStory(P) {
     if (page.type === 'check') h += '<ul>' + page.items.map((it, i) => '<li><label><input type="checkbox" id="' + k + '-pc-' + i + '"' + (it.done ? ' checked' : '') + '><span>' + it[0] + (it[1] ? '<small>' + it[1] + '</small>' : '') + '</span></label></li>').join('') + '</ul>';
     if (page.type === 'events') h += page.items.map((it, i) => '<div class="ev"><span>' + it[0] + '<small>' + it[1] + '</small></span><button type="button" class="sv" id="' + k + '-sv-' + i + '" aria-pressed="' + !!it.saved + '">' + (it.saved ? 'Saved' : 'Save') + '</button></div>').join('');
     if (page.type === 'list') h += '<ul>' + page.items.map((it, i) => '<li><label><input type="checkbox" id="' + k + '-pl-' + i + '"><span>' + it[0] + '</span></label></li>').join('') + '</ul>';
-    h += '<p class="pgsrc">' + (page.type === 'list' ? 'Private to ' + P.who + '. Text Larzo to add more.' : 'Opens from the link Larzo texted. No app or login needed.') + '</p>';
+    h += '<p class="pgsrc">' + (page.type === 'list' ? 'Just for ' + P.who + '. Text Larzo to add more.' : 'Opens from the link Larzo texted. No app or login needed.') + '</p>';
     pageEl.innerHTML = h; pageEl.querySelector('h3').textContent = page.title;
     pageEl.querySelectorAll('input[type=checkbox]').forEach((c, i) => c.addEventListener('change', () => { if (page.type === 'check') page.items[i].done = c.checked; }));
     pageEl.querySelectorAll('.sv').forEach((b, i) => b.addEventListener('click', () => { page.items[i].saved = !page.items[i].saved; renderPage(); }));
@@ -1241,13 +1241,13 @@ function dashScene() {
       '<path d="' + path(p) + '" fill="none" stroke="#f26b3a" stroke-width="4" pathLength="1" stroke-dasharray="1" data-draw="2400" data-len="2600"/></svg>' +
       '<div class="legend" style="font-size:16px;margin:4px 0 0"><span><i style="background:#1d5fe0"></i>Students</span><span><i style="background:#f26b3a"></i>Parents</span></div></div>' +
     '<div class="box"><h3>Top information needs</h3><div class="bars">' + needs.map((n, i) => '<div class="br"><span>' + n[0] + '</span><span class="tr"><span class="fl" data-grow="' + (n[1] / 2940 * 100) + '" data-gat="' + (5200 + i * 200) + '" style="width:0"></span></span><span class="v">' + n0(n[1]) + '</span></div>').join('') + '</div></div></div></div>' +
-    '<div class="pnever" data-at="8200"><b>Never shared with the university:</b> private conversations · personal memories · any one person\'s activity</div></div>';
+    '<div class="pnever" data-at="8200"><b>Not shown to university staff:</b> individual conversations · each person\'s details · any one person\'s activity</div></div>';
 }
 function persScene() {
   const a = ANN.fw;
   const cards = [[0, a[1][0]], [1, a[1][1]], [2, a[1][2]], [3, null]];
   return TOP('University · one announcement', '') +
-    '<div class="pfull"><div class="pcap"><div class="ml">Write once</div><h2>One announcement. A personal message for each person.</h2><p>Previewed here with sample profiles. Real messages are tailored inside each private space; the university sees totals, never messages.</p><span class="pbadge">Proposed · sample profiles</span></div>' +
+    '<div class="pfull"><div class="pcap"><div class="ml">Write once</div><h2>One announcement. A personal message for each person.</h2><p>Previewed here with sample profiles. Real messages are tailored to each person; the university sees totals, not individual messages.</p><span class="pbadge">Proposed · sample profiles</span></div>' +
     '<div class="ppers"><div class="ann pfade" data-at="500"><small>Alder Point announcement</small>Family Weekend is Oct 15 to 17. The hotel block closes Sep 30.</div><div class="pplist">' +
     cards.map((c, i) => '<div class="ppc" data-at="' + (1700 + i * 1300) + '"><b>' + PEOPLE[c[0]][0] + '</b><span class="k">' + PEOPLE[c[0]][1] + '</span>' + (c[1] ? '<div class="pm i on">' + c[1] + '</div>' : '<div class="none">No message. Event texts are turned off.</div>') + '</div>').join('') + '</div></div></div>';
 }
