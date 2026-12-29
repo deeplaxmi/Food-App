@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Larzo university companion</title>
-<meta name="claude:search" content="An interactive prototype of a university companion that works over text message, for a fictional university, with an optional separate personal account. Switch between parent, student and university administrator views: tap replies in simulated text conversations, watch reminders and memories appear, and explore an illustrative engagement dashboard with filters and campaign settings. Includes an automated 90-second presentation mode with play, pause and restart, like a pitch video.">
+<meta name="claude:search" content="An interactive prototype of a university companion that works over text message, for a fictional university, where the university controls every source Larzo uses. Switch between parent, student and university administrator views: tap replies in simulated text conversations, watch reminders and memories appear, and explore an illustrative engagement dashboard with filters and campaign settings. Includes an automated 90-second presentation mode with play, pause and restart, like a pitch video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -488,7 +488,7 @@ footer strong{color:var(--ink)}
               <label><input type="checkbox" id="c-fy">First-years only</label>
               <label><input type="checkbox" id="c-on">Campaign active</label>
             </div></div>
-            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Personal Larzo invitation</h3><div class="checks"><label><input type="checkbox" id="c-inv" checked>Let Larzo offer families and students an optional personal account, separate from Alder Point and directly with Larzo</label></div><p class="empty" id="c-inv-n">One invitation per person, never repeated. Turn off to keep the line school-only.</p></div>
+            <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Approved sources for this campaign</h3><div class="checks"><label><input type="checkbox" checked>Academic and events calendar</label><label><input type="checkbox" checked>Family Weekend page</label><label><input type="checkbox" checked>Parking and visitor information</label><label><input type="checkbox" checked>Alder Point's list of nearby hotels</label><label><input type="checkbox" checked>If Larzo isn't sure, hand off to the Parent &amp; Family office</label></div><p class="empty">Larzo answers only from sources Alder Point approves, with a link to the official page. No ads or outside offers.</p></div>
             <div class="full"><h3 style="font-size:15px;margin-bottom:6px">Planned sends <small style="font-weight:500;color:var(--soft)" id="c-elig"></small></h3><ul class="sends" id="c-sends"></ul></div>
             <label class="f full">Most proactive messages per person each week: <b id="c-freq-v" style="color:var(--ink)">2</b><input type="range" id="c-freq" min="1" max="4" value="2"></label>
             <div class="full"><h3 style="font-size:15px;margin-bottom:6px">University resources Larzo may point to</h3><div class="checks" id="c-res"></div></div>
@@ -509,7 +509,7 @@ footer strong{color:var(--ink)}
         <div class="card"><h3>What Alder Point sees</h3><ul class="ticks">
           <li>Aggregated, approved engagement metrics</li><li>Totals with groups under 20 people suppressed</li><li>Which university resources were opened, in total</li><li>Campaign delivery, response and opt-out rates</li></ul></div>
         <div class="card"><h3>What never leaves a person's private space</h3><ul class="ticks no">
-          <li>Personal conversations and personal memories</li><li>Any one person's activity or messages</li><li>A student's information, to a parent, unless the student chooses</li><li>Personal email, calendar, credentials, payments or documents</li><li>Anything in a personal Larzo account</li></ul></div>
+          <li>Personal conversations and personal memories</li><li>Any one person's activity or messages</li><li>A student's information, to a parent, unless the student chooses</li><li>Personal email, calendar, credentials, payments or documents</li></ul></div>
       </div>
     </section>
   </div>
@@ -554,16 +554,16 @@ footer strong{color:var(--ink)}
       </table></div>
     </div>
     <div>
-      <h3 style="margin-bottom:6px">Two products, kept apart</h3>
-      <p class="lede" style="margin:0 0 14px">The school edition covers only what the school approves. Everyday personal help is a separate Larzo account that families and students can choose, directly with Larzo.</p>
+      <h3 style="margin-bottom:6px">Alder Point controls what Larzo says</h3>
+      <p class="lede" style="margin:0 0 14px">Larzo is a channel for the university's own information, not a new voice. Every answer comes from content Alder Point approves, and the university decides what goes out, to whom and how often.</p>
       <div class="bp">
-        <div class="prop"><h3><span class="pill p">Proposed</span>School edition, not yet built</h3><ul class="ticks"><li>School-approved content only: calendar, events, resources, campaigns</li><li>Reminders and memory about the person's university journey, which they can view or delete</li><li>University branding and an administrator dashboard with aggregated data</li><li>Organization privacy controls and small-cohort suppression</li><li>An optional invitation to personal Larzo, which each school can switch off</li></ul></div>
-        <div><h3><span class="pill b">Larzo today</span>Personal Larzo, optional</h3><ul class="ticks"><li>Text message conversations</li><li>Persistent personal memory</li><li>Reminders and follow-up</li><li>Everyday help: lists, appointments, ideas, goals</li><li>Its own account, terms and number, directly with Larzo</li></ul></div>
+        <div class="prop"><h3><span class="pill p">Proposed</span>University controls</h3><ul class="ticks"><li>Approved sources only: calendar, web pages, resources and links the university chooses</li><li>Every answer links to the official page; when Larzo isn't sure, it hands off to the right office</li><li>The university sets topics, campaigns, timing, frequency, tone and branding</li><li>Off-campus suggestions, such as hotels, come only from the university's own list</li><li>Content updates take effect right away; no ads, outside offers or other promotions</li><li>An administrator dashboard with aggregated data and small-cohort suppression</li></ul></div>
+        <div><h3><span class="pill b">Larzo today</span>What powers it</h3><ul class="ticks"><li>Two-way text message conversations</li><li>Memory of each person's details, which they can view or delete</li><li>Reminders and follow-up days or weeks later</li><li>Proactive messages, before a deadline</li></ul></div>
       </div>
     </div>
     <div>
       <h3 style="margin-bottom:10px">Privacy and trust</h3>
-      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate, private accounts</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Personal Larzo is a separate account; nothing moves between the two without the person's consent</li><li style="margin-bottom:7px">University content and personal memories are kept logically separate</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
+      <ul class="ticks" style="columns:2 300px;display:block"><li style="margin-bottom:7px">Students and parents have separate, private accounts</li><li style="margin-bottom:7px">Parents don't automatically see student information</li><li style="margin-bottom:7px">The school edition covers only content the school approves</li><li style="margin-bottom:7px">Larzo uses only university-approved content, with no ads or outside offers</li><li style="margin-bottom:7px">University content and personal memories are kept logically separate</li><li style="margin-bottom:7px">Administrators see approved, aggregated data only</li><li style="margin-bottom:7px">People control proactive messages and can stop them any time</li><li style="margin-bottom:7px">The same privacy rules apply by text, on the web and in the app</li><li style="margin-bottom:7px">No access to personal email or calendar is needed</li><li style="margin-bottom:7px">Payments, credentials and documents stay in official university systems</li><li style="margin-bottom:7px">This prototype makes no compliance or certification claims</li></ul>
     </div>
     <p class="vision">From admission to graduation, a companion that understands your university journey.</p>
   </div>
@@ -1166,7 +1166,7 @@ function renderCamps() {
 ['stu', 'par', 'fy', 'on'].forEach(k => document.getElementById('c-' + k).addEventListener('change', e => { CAMPS[sel][k] = e.target.checked; renderCamps(); }));
 document.getElementById('c-date').addEventListener('change', e => { if (e.target.value) { CAMPS[sel].date = e.target.value; renderCamps(); } });
 document.getElementById('c-n').addEventListener('change', e => { CAMPS[sel].n = +e.target.value; renderCamps(); });
-document.getElementById('c-inv').addEventListener('change', e => { document.getElementById('c-inv-n').textContent = e.target.checked ? 'One invitation per person, never repeated. Turn off to keep the line school-only.' : 'Off: Larzo will never mention personal Larzo on the Alder Point line.'; });
+
 document.getElementById('c-freq').addEventListener('input', e => { document.getElementById('c-freq-v').textContent = e.target.value; });
 document.getElementById('c-res').innerHTML = RES.map((r, i) => '<label><input type="checkbox" id="cr-' + i + '" checked>' + r + '</label>').join('');
 RES.forEach((_, i) => document.getElementById('cr-' + i).addEventListener('change', e => { resOn[i] = e.target.checked; }));
@@ -1272,7 +1272,7 @@ const SCENES = [
   { d: 12000, html: dashScene },
   { d: 8500, html: persScene },
   { d: 7500, html: () => '<div class="pclose"><div class="big"><svg aria-hidden="true"><use href="#lz"/></svg>Larzo</div><p class="v pfade" data-at="700">From admission to graduation, a companion that understands your university journey.</p>' +
-      '<div class="cols pfade" data-at="2000"><div class="a"><b>Larzo today</b>Text message companion · persistent memory · reminders and follow-up · everyday personal help</div><div class="b"><b>School edition · proposed</b>School-approved content only · university knowledge layer · campaigns · aggregated dashboard · privacy controls</div><div class="c"><b>Personal Larzo · optional</b>Everyday help in a separate account, directly with Larzo, only if a family or student opts in</div></div>' +
+      '<div class="cols pfade" data-at="2000"><div class="a"><b>Larzo today</b>Two-way text conversations · persistent memory · reminders and follow-up</div><div class="b"><b>School edition · proposed</b>School-approved content only · university knowledge layer · campaigns · aggregated dashboard · privacy controls</div><div class="c"><b>Controlled by Alder Point</b>Approved sources only · official links · hand-off to staff · no ads or outside offers</div></div>' +
       '<p class="fp pfade" data-at="3200">Interactive concept. Alder Point University is fictional. All university information and metrics are illustrative.</p></div>' }
 ];
 const STARTS = []; let TOTAL = 0;
