@@ -96,21 +96,18 @@
 
 ---
 
-## Short survey version (for parent Facebook groups or email, about 3 minutes)
+## Short survey (about 1 minute, 6 questions)
 
-Ask the group admin before posting.
+For school parent Facebook groups or email. Ask the group admin before posting.
 
-1. Your student is: (Admitted, starting this fall / A current first-year / Other)
-2. Did you find out about any of these late, or at the last minute? (Tick all) Deposit, orientation, housing, immunizations, tuition or payment plan, move-in slot, hotel booking, family weekend, winter break dates, none
-3. How does the university mainly communicate with you? (Email / Parent portal / Texts / Social media / Mostly through my student / Other)
-4. How many university emails do you read? (Almost all / Some / Few / I don't get any)
-5. Has the school texted you this year? (Yes, useful / Yes, not useful / No)
-6. Would you want short reminders by text before key family deadlines? (Yes / Maybe / No) Why? (Open)
-7. How often? (Weekly / Only before key dates / Never)
-8. What was hardest to plan? (Tick all) Travel, hotels, move-in logistics, payments, knowing who to contact, other
-9. Would it matter that reminders don't share anything about your student's own activity? (It's important / Doesn't matter / I'd want more about my student)
-10. What's the one thing that would have made this year easier for you? (Open)
-11. Can we follow up with you? (Email or phone, optional)
+1. **Did you find out about any of these late?** (Tick all) Orientation · Housing · Tuition or payment plan · Move-in slot · Hotel booking · Family weekend · None
+2. **How does the university mainly reach you?** (One) Email · Parent portal · Texts · Mostly through my student
+3. **What was hardest to plan?** (One) Travel and hotels · Move-in · Payments · Knowing who to contact · Nothing
+4. **Would you want short reminders by text before key family dates?** (One) Yes · Maybe · No
+5. **If reminders never shared anything about your student's own activity, would that be:** (One) Important to me · Fine · Not enough, I'd want more
+6. **What's one thing that would have made this year easier for you?** (Open)
+
+Optional last line: "Happy to chat for 15 minutes? Leave your email or number."
 
 ---
 

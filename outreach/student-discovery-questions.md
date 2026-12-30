@@ -93,19 +93,18 @@
 
 ---
 
-## Short survey version (for ambassadors to send to friends, 3 minutes)
+## Short survey (about 1 minute, 6 questions)
 
-1. What year are you in? (First-year / Second-year / Other)
-2. In your first year, did you miss or almost miss any of these? (Tick all) Orientation, housing deadline, immunization records, add/drop, financial aid, registration, tuition payment, an assignment, none
-3. Where do you mainly find your assignment due dates? (Canvas or another LMS / Syllabus PDF / Professor emails / Mixed / Other)
-4. How do you keep track of deadlines today? (Phone calendar / Planner app / Paper / Canvas only / I don't really)
-5. Which campus services have you used? (Tick all) Tutoring, advising, career center, health, counseling, financial aid, none
-6. Which campus resource do you wish you'd known about sooner? (Open)
-7. Where do you get most campus news? (Email / Group chats / Instagram / Friends / Website / Other)
-8. Would you want reminders about campus and class deadlines by text? (Yes / Maybe / No) Why? (Open)
-9. How often would reminders be helpful? (Daily digest / Weekly digest / Only before big deadlines / Never)
-10. What's the one thing that would have made your first year easier? (Open)
-11. Can we follow up with you? (Email or phone, optional)
+For ambassadors to send to friends. Five quick taps and one open question.
+
+1. **This year, did you miss or almost miss any of these?** (Tick all) Housing deadline · Add/drop · Financial aid · Registration · Tuition payment · An assignment · None
+2. **Where do your assignment due dates mostly live?** (One) Canvas or another LMS · Syllabus PDFs · Professor emails · All over the place
+3. **Where do you get most campus news?** (One) University email · Group chats · Instagram · Friends · I mostly don't
+4. **Would you want deadline reminders by text?** (One) Yes · Maybe · No
+5. **How often would be helpful?** (One) Weekly summary · Only before big deadlines · Never
+6. **What's one thing that would have made your first year easier?** (Open)
+
+Optional last line: "Happy to chat for 15 minutes? Leave your email or number."
 
 ---
 
