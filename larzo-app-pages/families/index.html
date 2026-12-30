@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larzo for families</title>
+<meta name="claude:search" content="A sign-up page for Larzo for families: a texting assistant that reminds parents of college students about orientation, move-in, tuition, family weekend and breaks, and helps plan travel and hotels. Parents search for their student's university, enter a first name, mobile number and student's year, and agree to texts. Blue and white landing page with a phone showing sample texts, a privacy explanation, a FAQ and an independent-pilot disclaimer.">
+<meta name="description" content="Your student's college year, without the guesswork. Family deadlines, travel and the right contacts, all through text.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1020);--ink:light-dark(#0e1525,#eef2fb);--soft:light-dark(#4a5568,#a9b4cc);--line:light-dark(#dde3ef,#26304a);--card:light-dark(#f4f7fd,#121a30);--blue:#1d5fe0;--blue-ink:light-dark(#1d5fe0,#8db0ff);--sun:#ffc533;--in:light-dark(#eef1f7,#1d2640);--ok:light-dark(#11734a,#62d49c);--err:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue-ink)}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em}
+.band{padding-block:clamp(28px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.wm{font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:26px;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.wm svg{width:26px;height:26px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px}
+header nav a{color:inherit;text-decoration:none}
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(24px,4vw,48px)}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,6vw,60px)}
+.hero .sub{font-size:clamp(18px,2.2vw,22px);color:#dbe6ff;margin:16px 0 26px;max-width:32ch}
+.pts{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+@media(max-width:480px){.pts{grid-template-columns:minmax(0,1fr)}}
+.pts li{display:flex;gap:10px;align-items:center;font-weight:600}
+.pts li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%230e1525' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--sun);color:#1a1300;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.cta:hover{filter:brightness(1.05)}
+.cta:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.note{font-size:13px;color:#c6d6ff;margin-top:14px}
+.phone{justify-self:center;width:min(330px,100%);aspect-ratio:9/18.5;background:#0e1525;border-radius:46px;padding:12px;box-shadow:0 30px 60px rgba(0,0,30,.35)}
+.scr{height:100%;background:var(--bg);color:var(--ink);border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
+.pbar{display:grid;justify-items:center;padding:12px 12px 10px;border-bottom:1px solid var(--line);gap:2px}
+.pbar::before{content:"";width:80px;height:22px;border-radius:12px;background:#0e1525;margin-bottom:6px}
+.pbar svg{width:30px;height:30px;color:var(--blue)}
+.pbar b{font-size:14px}.pbar small{font-size:12px;color:var(--soft)}
+.th{flex:1;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.m{max-width:86%;padding:8px 12px;border-radius:18px;font-size:14px;line-height:1.38}
+.m.i{align-self:flex-start;background:var(--in);border-bottom-left-radius:6px}
+.m.o{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.smp{font-size:12px;color:#c6d6ff;text-align:center;margin-top:10px}
+h2{font-size:clamp(30px,4vw,44px)}
+.lede{color:var(--soft);font-size:18px;max-width:60ch;margin:12px 0 0}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat div{background:var(--card);border-radius:20px;padding:20px}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{margin:0;color:var(--soft);font-size:15px}
+.pv{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.pv{grid-template-columns:minmax(0,1fr)}}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
+.feat q{display:block;margin-top:12px;font-size:14px;color:var(--ink);quotes:none;border-left:3px solid var(--blue);padding-left:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{counter-increment:s;border-top:3px solid var(--blue);padding-top:14px}
+.steps div::before{content:counter(s);font-size:40px;font-weight:800;color:var(--blue-ink);line-height:1}
+.steps h3{font-size:19px;margin:6px 0}
+.steps p{margin:0;color:var(--soft)}
+.join{background:var(--card)}
+.join .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.join .in{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input[type=text],input[type=tel],input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
+.hint{font-weight:500;font-size:13px;color:var(--soft)}
+.combo{position:relative}
+#uni-list{list-style:none;margin:4px 0 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);position:absolute;left:0;right:0;z-index:5;box-shadow:0 12px 30px rgba(0,0,40,.15);max-height:260px;overflow:auto}
+#uni-list li{padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:600}
+#uni-list li small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+#uni-list li[aria-selected=true],#uni-list li:hover{background:var(--card)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--soft)}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#1d5fe0}
+.chk b{color:var(--ink)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0}
+.wait{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px}
+.ref{font-size:13px;color:var(--ok);font-weight:700}
+.done{text-align:center;padding:24px 8px}
+.done h3{font-size:26px;margin-bottom:8px}
+.done p{color:var(--soft);margin:6px auto;max-width:44ch}
+.par{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.par h3{font-size:18px;margin-bottom:6px}.par p{margin:0 0 8px;color:var(--soft)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;font-size:17px;cursor:pointer;min-height:32px;list-style-position:outside}
+details p{color:var(--soft);margin:8px 0 0;max-width:70ch}
+.faq{margin-top:22px;max-width:860px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer p{margin:0}
+.disc{font-weight:700;color:var(--ink)}
+.draft{background:var(--sun);color:#1a1300;text-align:center;font-size:13px;font-weight:700;padding:6px 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="draft">Draft page for larzo.app/families. Sign-up isn't connected yet; nothing you enter is sent.</div>
+
+<section class="hero band">
+  <div class="in" style="margin-top:0">
+    <header style="grid-column:1/-1">
+      <a class="wm" href="/" aria-label="Larzo home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5A2.5 2.5 0 0 1 4.5 1h7A2.5 2.5 0 0 1 14 3.5v5A2.5 2.5 0 0 1 11.5 11H7l-3.5 3v-3A2.5 2.5 0 0 1 2 8.5z" fill="currentColor"/></svg>Larzo</a>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="/students">For students</a><a href="#faq">FAQ</a></nav>
+    </header>
+  </div>
+  <div class="in">
+    <div>
+      <h1>Your student's college year, without the guesswork.</h1>
+      <p class="sub">Orientation, move-in, tuition, family weekend. Larzo texts you before it matters.</p>
+      <ul class="pts">
+        <li>Never miss a family deadline</li><li>Plan travel and hotels early</li>
+        <li>Know who to contact</li><li>Your student's privacy respected</li>
+      </ul>
+      <a class="cta" href="#join">Get started for free</a>
+      <p class="note">No app or portal login. Text STOP anytime.</p>
+    </div>
+    <div>
+      <div class="phone" role="img" aria-label="Sample text conversation with Larzo about booking a move-in slot and nearby hotels">
+        <div class="scr">
+          <div class="pbar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5A2.5 2.5 0 0 1 4.5 1h7A2.5 2.5 0 0 1 14 3.5v5A2.5 2.5 0 0 1 11.5 11H7l-3.5 3v-3A2.5 2.5 0 0 1 2 8.5z" fill="currentColor"/></svg><b>Larzo</b><small>Text message</small></div>
+          <div class="th">
+            <div class="m i">Hi Maria! Move-in runs Mon to Thu, Aug 16–19. Have you booked Daniel's move-in slot yet? Afternoon slots go fast.</div>
+            <div class="m o">Not yet! Where do I book?</div>
+            <div class="m i">Here's the official housing link. You're flying in, so want hotels near campus?</div>
+            <div class="m o">Yes please</div>
+            <div class="m i">Three within 15 minutes, from the university's visitor page. Prices rise as move-in gets closer. Want a reminder tonight at 8?</div>
+</div>
+        </div>
+      </div>
+      <p class="smp">Sample conversation</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>The family side of college, handled.</h2>
+    <p class="lede">Larzo remembers your plans, like flying in for move-in or staying for family weekend, and texts you first. Every answer links to the university's official page.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+  <div class="in">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Pick your student's university</h3><p>Search for the school below and add your mobile number.</p></div>
+      <div><h3>Tell Larzo your plans</h3><p>Larzo texts you to confirm. Share what helps: how you travel, which events you'd like to attend.</p></div>
+      <div><h3>Get the right reminder</h3><p>About 1–2 texts a week before the dates that matter to families. Ask anything, anytime.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy" style="padding-top:0">
+  <div class="in">
+    <h2>Your student's privacy comes first.</h2>
+    <p class="lede">You and your student each have your own Larzo. It helps you with the family side of college without reporting on them.</p>
+    <div class="feat pv">
+      <div><h3>Larzo helps you with</h3><p>Family deadlines, travel and hotels, payments and plans, events for families, and who to contact at the university.</p></div>
+      <div><h3>Larzo never tells you</h3><p>What your student asks Larzo, their grades, classes or activity. And it never tells them what you ask.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="in">
+    <div>
+      <h2>Get started for free</h2>
+      <p class="lede">Takes a minute. You'll get a text from Larzo to confirm.</p>
+      <div class="par">
+        <h3>Your student can get Larzo too</h3>
+        <p>Students get their own Larzo for campus deadlines, clubs, careers and resources, separate from yours.</p>
+        <a href="/students" id="par-link">Send them larzo.app/students</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="combo">
+        <label for="uni">Your student's university
+          <input type="search" id="uni" name="university" autocomplete="off" placeholder="Search for your university" role="combobox" aria-expanded="false" aria-controls="uni-list" aria-autocomplete="list">
+        </label>
+        <ul id="uni-list" role="listbox" hidden></ul>
+      </div>
+      <div id="wait" class="wait" hidden></div>
+      <label for="fname">First name<input type="text" id="fname" name="first_name" autocomplete="given-name" maxlength="40"></label>
+      <label for="yr">Your student is<select id="yr" name="student_year"><option value="">Choose one</option><option value="admitted">Starting college this fall</option><option value="first">A first-year now</option><option value="other">In another year</option></select></label>
+      <label for="phone">Your mobile number<span class="hint">US numbers only for now</span><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 010-1234"></label>
+      <label class="chk" for="age"><input type="checkbox" id="age" name="age_18"><span><b>I'm 18 or older.</b></span></label>
+      <label class="chk" for="tc"><input type="checkbox" id="tc" name="sms_consent"><span><b>Text me.</b> I agree to receive recurring automated texts from Larzo about family deadlines, events and resources at my student's university at this number. Consent isn't a condition of any purchase. About 1–2 messages a week; message and data rates may apply. Reply STOP to cancel, HELP for help. Larzo is an AI assistant. See the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span></label>
+      <p class="hint" style="margin:0">Larzo never shares your student's messages with you, or yours with them. We may share anonymous, combined findings, such as common questions, with the university, but never your name or messages.</p>
+      <input type="hidden" id="ref" name="ref">
+      <p class="ref" id="ref-note" hidden></p>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="cta" type="submit" id="go">Get started for free</button>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in">
+    <h2>Questions</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="in">
+    <p class="disc">Independent pilot. No university affiliation or endorsement implied.</p>
+    <p><a href="/">Larzo</a> · <a href="/families">Families</a> · <a href="/universities">Universities</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---- Settings to edit before launch ---- */
+// Campuses in the pilot. Sample entries: replace with real pilot campuses.
+const CAMPUSES = [
+  { id: 'alder-point', name: 'Alder Point University', city: 'Sample campus' },
+  { id: 'lakeview', name: 'Lakeview College', city: 'Sample campus' }
+];
+// Larzo's sign-up endpoint. Empty = draft mode: nothing is sent.
+const ENDPOINT = '';
+
+const FEATS = [
+  ['Never miss a family deadline', 'Orientation sign-up, housing, tuition and payment plans, move-in slots, breaks. A heads-up before each one.', 'Spring tuition is due Jan 5. The payment plan sign-up closes Nov 15.'],
+  ['Plan travel and hotels early', 'Larzo remembers how you travel and suggests nearby hotels from the university\'s visitor information, before prices climb.', 'Family Weekend is Oct 15–17. Hotels near campus usually fill by September.'],
+  ['Know who to contact', 'Bursar, housing, financial aid, parking. The right office and the official link, instead of hunting through the website.', 'For a question about the bill, the Bursar\'s Office is the right place. Want their number?'],
+  ['Events made for families', 'Family weekend, parent orientation sessions, move-in day logistics and what to bring.', 'Parent orientation starts at 1pm in the Student Center. Parking is in Lot C.']
+];
+const FAQS = [
+  ['Is this from the university?', 'No. Larzo is an independent pilot run by Larzo, not by the university, and no affiliation or endorsement is implied. Information comes from the university\'s official public website, and Larzo links to the source.'],
+  ['Will I see my student\'s messages or grades?', 'No. You and your student each have your own Larzo, and Larzo never shares one person\'s conversation with the other. For grades or records, your student can share them with you directly, or through the university\'s own systems.'],
+  ['Is it free?', 'Yes. Larzo for families is free during the pilot.'],
+  ['Where do hotel suggestions come from?', 'From the university\'s own visitor and travel information where it exists, and public listings near campus. There are no paid placements. Always check prices and policies before booking.'],
+  ['What if Larzo doesn\'t know something?', 'It says so and points you to the right university office, instead of guessing. Questions about a specific bill or record are best answered by that office.'],
+  ['How do I stop?', 'Text STOP at any time and Larzo won\'t text you again.']
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+$('feat').innerHTML = FEATS.map(f => '<div><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p><q>' + esc(f[2]) + '</q></div>').join('');
+$('faqs').innerHTML = FAQS.map(f => '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>').join('');
+
+// Ambassador referral code, e.g. ?ref=MAYA
+const ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24).toUpperCase();
+if (ref) { $('ref').value = ref; $('ref-note').textContent = 'Invite code ' + ref + ' applied'; $('ref-note').hidden = false; }
+$('par-link').href = '/students' + (ref ? '?ref=' + encodeURIComponent(ref) : '');
+
+// University search
+let pick = null, act = -1;
+const uni = $('uni'), list = $('uni-list'), wait = $('wait');
+function show(items) {
+  list.innerHTML = items.map((c, i) => '<li role="option" id="u' + i + '" aria-selected="' + (i === act) + '" data-i="' + i + '">' + (c ? esc(c.name) + '<small>' + esc(c.city) + '</small>' : 'Not listed? Join the waitlist<small>We\'ll text you when Larzo comes to your campus</small>') + '</li>').join('');
+  list.hidden = !items.length; uni.setAttribute('aria-expanded', String(!!items.length));
+  list._items = items;
+}
+function matches() {
+  const q = uni.value.trim().toLowerCase();
+  const hit = CAMPUSES.filter(c => !q || c.name.toLowerCase().includes(q));
+  return q ? hit.concat([null]) : hit;
+}
+function choose(c) {
+  pick = c || { id: 'waitlist', name: uni.value.trim() || 'Other university', waitlist: true };
+  uni.value = c ? c.name : uni.value.trim();
+  show([]); act = -1;
+  wait.hidden = !pick.waitlist;
+  if (pick.waitlist) wait.textContent = 'Larzo isn\'t on ' + (uni.value || 'your campus') + ' yet. Sign up and we\'ll text you when it is.';
+  $('go').textContent = pick.waitlist ? 'Join the waitlist' : 'Get started for free';
+}
+uni.addEventListener('input', () => { pick = null; act = -1; wait.hidden = true; show(matches()); });
+uni.addEventListener('focus', () => show(matches()));
+uni.addEventListener('keydown', e => {
+  const items = list._items || [];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!items.length) return show(matches()); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; show(items); uni.setAttribute('aria-activedescendant', 'u' + act); }
+  else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); choose(items[act]); }
+  else if (e.key === 'Escape') show([]);
+});
+list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(list._items[+li.dataset.i]); } });
+document.addEventListener('click', e => { if (!e.target.closest('.combo')) show([]); });
+
+// Submit
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('err'); err.hidden = true;
+  if (!pick && uni.value.trim()) { const exact = CAMPUSES.find(c => c.name.toLowerCase() === uni.value.trim().toLowerCase()); choose(exact || null); }
+  const digits = $('phone').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  const problems = [];
+  if (!pick) problems.push('choose your university');
+  if (!$('fname').value.trim()) problems.push('add your first name');
+  if (!$('yr').value) problems.push('choose your student\'s year');
+  if (digits.length !== 10) problems.push('enter a 10-digit US mobile number');
+  if (!$('age').checked) problems.push('confirm you\'re 18 or older');
+  if (!$('tc').checked) problems.push('agree to receive texts');
+  if (problems.length) { err.textContent = 'Please ' + problems.join(', ') + '.'; err.hidden = false; return; }
+  const data = { university_id: pick.id, university: pick.name, waitlist: !!pick.waitlist, first_name: $('fname').value.trim(), student_year: $('yr').value, phone: '+1' + digits, age_18: true, sms_consent: true, consent_text: $('tc').innerText, ref: ref || null, source: 'larzo.app/families' };
+  $('go').disabled = true;
+  try {
+    if (ENDPOINT) { const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error(r.status); }
+    const name = esc(data.first_name);
+    $('f').innerHTML = '<div class="done" role="status"><h3>' + (data.waitlist ? 'You\'re on the list, ' + name + '.' : 'Check your phone, ' + name + '.') + '</h3><p>' + (data.waitlist ? 'We\'ll text you when Larzo is available for ' + esc(data.university) + ' families.' : 'Larzo will text you in a moment to confirm. Reply YES to start.') + '</p>' + (ENDPOINT ? '' : '<p><b>Draft:</b> nothing was sent. This page isn\'t connected to Larzo yet.</p>') + '</div>';
+  } catch (x) {
+    $('go').disabled = false; err.textContent = 'Something went wrong. Please try again in a minute.'; err.hidden = false;
+  }
+});
+}
+</script>
+</body>
+</html>
