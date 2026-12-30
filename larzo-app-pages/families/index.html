@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Larzo for families</title>
-<meta name="claude:search" content="A sign-up page for Larzo for families: a texting assistant that reminds parents of college students about orientation, move-in, tuition, family weekend and breaks, and helps plan travel and hotels. Parents search for their student's university, enter a first name, mobile number and student's year, and agree to texts. Blue and white landing page with a phone showing sample texts, a privacy explanation, a FAQ and an independent-pilot disclaimer.">
+<meta name="claude:search" content="A sign-up page for Larzo for families: a texting assistant that helps parents of college students with orientation, move-in, tuition, family weekend, travel and hotels. Parents enter a first name, email and mobile number, confirm they are 18 or older, agree to the terms and can opt in to texts. Blue and white landing page with a phone showing sample texts, a privacy explanation and a FAQ.">
 <meta name="description" content="Your student's college year, without the guesswork. Family deadlines, travel and the right contacts, all through text.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -69,19 +69,13 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
 @media(max-width:860px){.join .in{grid-template-columns:minmax(0,1fr)}}
 form{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
 label{font-weight:700;font-size:15px;display:grid;gap:6px}
-input[type=text],input[type=tel],input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
+input[type=text],input[type=email],input[type=tel]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
 .hint{font-weight:500;font-size:13px;color:var(--soft)}
 .combo{position:relative}
-#uni-list{list-style:none;margin:4px 0 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);position:absolute;left:0;right:0;z-index:5;box-shadow:0 12px 30px rgba(0,0,40,.15);max-height:260px;overflow:auto}
-#uni-list li{padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:600}
-#uni-list li small{display:block;font-weight:500;color:var(--soft);font-size:13px}
-#uni-list li[aria-selected=true],#uni-list li:hover{background:var(--card)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--soft)}
 .chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#1d5fe0}
 .chk b{color:var(--ink)}
 .err{color:var(--err);font-size:14px;font-weight:600;margin:0}
-.wait{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px}
-.ref{font-size:13px;color:var(--ok);font-weight:700}
 .done{text-align:center;padding:24px 8px}
 .done h3{font-size:26px;margin-bottom:8px}
 .done p{color:var(--soft);margin:6px auto;max-width:44ch}
@@ -100,7 +94,6 @@ footer p{margin:0}
 </style>
 </head>
 <body>
-<div class="draft">Draft page for larzo.app/families. Sign-up isn't connected yet; nothing you enter is sent.</div>
 
 <section class="hero band">
   <div class="in" style="margin-top:0">
@@ -125,7 +118,7 @@ footer p{margin:0}
         <div class="scr">
           <div class="pbar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5A2.5 2.5 0 0 1 4.5 1h7A2.5 2.5 0 0 1 14 3.5v5A2.5 2.5 0 0 1 11.5 11H7l-3.5 3v-3A2.5 2.5 0 0 1 2 8.5z" fill="currentColor"/></svg><b>Larzo</b><small>Text message</small></div>
           <div class="th">
-            <div class="m i">Hi Maria! Move-in runs Mon to Thu, Aug 16–19. Have you booked Daniel's move-in slot yet? Afternoon slots go fast.</div>
+            <div class="m i">Hi Maria! Move-in runs Mon to Thu, Aug 16 to 19. Have you booked Daniel's move-in slot yet? Afternoon slots go fast.</div>
             <div class="m o">Not yet! Where do I book?</div>
             <div class="m i">Here's the official housing link. You're flying in, so want hotels near campus?</div>
             <div class="m o">Yes please</div>
@@ -150,9 +143,9 @@ footer p{margin:0}
   <div class="in">
     <h2>How it works</h2>
     <div class="steps">
-      <div><h3>Pick your student's university</h3><p>Search for the school below and add your mobile number.</p></div>
+      <div><h3>Sign up</h3><p>Add your name, email and mobile number below.</p></div>
       <div><h3>Tell Larzo your plans</h3><p>Larzo texts you to confirm. Share what helps: how you travel, which events you'd like to attend.</p></div>
-      <div><h3>Get the right reminder</h3><p>About 1–2 texts a week before the dates that matter to families. Ask anything, anytime.</p></div>
+      <div><h3>Get the right reminder</h3><p>A text before the dates that matter to families. Ask anything, anytime.</p></div>
     </div>
   </div>
 </section>
@@ -172,7 +165,7 @@ footer p{margin:0}
   <div class="in">
     <div>
       <h2>Get started for free</h2>
-      <p class="lede">Takes a minute. You'll get a text from Larzo to confirm.</p>
+      <p class="lede">Takes a minute.</p>
       <div class="par">
         <h3>Your student can get Larzo too</h3>
         <p>Students get their own Larzo for campus deadlines, clubs, careers and resources, separate from yours.</p>
@@ -180,21 +173,14 @@ footer p{margin:0}
       </div>
     </div>
     <form id="f" novalidate>
-      <div class="combo">
-        <label for="uni">Your student's university
-          <input type="search" id="uni" name="university" autocomplete="off" placeholder="Search for your university" role="combobox" aria-expanded="false" aria-controls="uni-list" aria-autocomplete="list">
-        </label>
-        <ul id="uni-list" role="listbox" hidden></ul>
-      </div>
-      <div id="wait" class="wait" hidden></div>
-      <label for="fname">First name<input type="text" id="fname" name="first_name" autocomplete="given-name" maxlength="40"></label>
-      <label for="yr">Your student is<select id="yr" name="student_year"><option value="">Choose one</option><option value="admitted">Starting college this fall</option><option value="first">A first-year now</option><option value="other">In another year</option></select></label>
-      <label for="phone">Your mobile number<span class="hint">US numbers only for now</span><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 010-1234"></label>
-      <label class="chk" for="age"><input type="checkbox" id="age" name="age_18"><span><b>I'm 18 or older.</b></span></label>
-      <label class="chk" for="tc"><input type="checkbox" id="tc" name="sms_consent"><span><b>Text me.</b> I agree to receive recurring automated texts from Larzo about family deadlines, events and resources at my student's university at this number. Consent isn't a condition of any purchase. About 1–2 messages a week; message and data rates may apply. Reply STOP to cancel, HELP for help. Larzo is an AI assistant. See the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span></label>
-      <p class="hint" style="margin:0">Larzo never shares your student's messages with you, or yours with them. We may share anonymous, combined findings, such as common questions, with the university, but never your name or messages.</p>
-      <input type="hidden" id="ref" name="ref">
-      <p class="ref" id="ref-note" hidden></p>
+      <label for="fname">First name<input type="text" id="fname" name="firstName" autocomplete="given-name" maxlength="40" required></label>
+      <label for="email">Email<input type="email" id="email" name="email" autocomplete="email" maxlength="120" required></label>
+      <label for="phone">Your mobile number<span class="hint">US numbers only for now</span><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 010-1234" required></label>
+      <label class="chk" for="age"><input type="checkbox" id="age" name="age18" required><span><b>I'm 18 or older.</b></span></label>
+      <label class="chk" for="terms"><input type="checkbox" id="terms" name="consent" required><span><b>I agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</b></span></label>
+      <label class="chk" for="tc"><input type="checkbox" id="tc" name="smsConsent"><span>I agree to receive recurring automated texts (reminders &amp; check-ins) from Larzo at this number. Msg &amp; data rates may apply; frequency varies. Reply HELP for help, STOP to end.</span></label>
+      <p class="hint" style="margin:0">Larzo never shares your student's messages with you, or yours with them.</p>
+      <div id="cf"></div>
       <p class="err" id="err" role="alert" hidden></p>
       <button class="cta" type="submit" id="go">Get started for free</button>
     </form>
@@ -217,18 +203,14 @@ footer p{margin:0}
 
 <script>
 {
-/* ---- Settings to edit before launch ---- */
-// Campuses in the pilot. Sample entries: replace with real pilot campuses.
-const CAMPUSES = [
-  { id: 'alder-point', name: 'Alder Point University', city: 'Sample campus' },
-  { id: 'lakeview', name: 'Lakeview College', city: 'Sample campus' }
-];
-// Larzo's sign-up endpoint. Empty = draft mode: nothing is sent.
-const ENDPOINT = '';
+/* ---- Settings ---- */
+// Copy the Turnstile site key from larzo.app's index.html (data-sitekey).
+const TURNSTILE_SITEKEY = '';
+const SOURCE = 'families';
 
 const FEATS = [
   ['Never miss a family deadline', 'Orientation sign-up, housing, tuition and payment plans, move-in slots, breaks. A heads-up before each one.', 'Spring tuition is due Jan 5. The payment plan sign-up closes Nov 15.'],
-  ['Plan travel and hotels early', 'Larzo remembers how you travel and suggests nearby hotels from the university\'s visitor information, before prices climb.', 'Family Weekend is Oct 15–17. Hotels near campus usually fill by September.'],
+  ['Plan travel and hotels early', 'Larzo remembers how you travel and suggests nearby hotels from the university\'s visitor information, before prices climb.', 'Family Weekend is Oct 15 to 17. Hotels near campus usually fill by September.'],
   ['Know who to contact', 'Bursar, housing, financial aid, parking. The right office and the official link, instead of hunting through the website.', 'For a question about the bill, the Bursar\'s Office is the right place. Want their number?'],
   ['Events made for families', 'Family weekend, parent orientation sessions, move-in day logistics and what to bring.', 'Parent orientation starts at 1pm in the Student Center. Parking is in Lot C.']
 ];
@@ -246,68 +228,45 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 $('feat').innerHTML = FEATS.map(f => '<div><h3>' + esc(f[0]) + '</h3><p>' + esc(f[1]) + '</p><q>' + esc(f[2]) + '</q></div>').join('');
 $('faqs').innerHTML = FAQS.map(f => '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>').join('');
 
-// Ambassador referral code, e.g. ?ref=MAYA
-const ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24).toUpperCase();
-if (ref) { $('ref').value = ref; $('ref-note').textContent = 'Invite code ' + ref + ' applied'; $('ref-note').hidden = false; }
-$('par-link').href = '/students' + (ref ? '?ref=' + encodeURIComponent(ref) : '');
-
-// University search
-let pick = null, act = -1;
-const uni = $('uni'), list = $('uni-list'), wait = $('wait');
-function show(items) {
-  list.innerHTML = items.map((c, i) => '<li role="option" id="u' + i + '" aria-selected="' + (i === act) + '" data-i="' + i + '">' + (c ? esc(c.name) + '<small>' + esc(c.city) + '</small>' : 'Not listed? Join the waitlist<small>We\'ll text you when Larzo comes to your campus</small>') + '</li>').join('');
-  list.hidden = !items.length; uni.setAttribute('aria-expanded', String(!!items.length));
-  list._items = items;
-}
-function matches() {
-  const q = uni.value.trim().toLowerCase();
-  const hit = CAMPUSES.filter(c => !q || c.name.toLowerCase().includes(q));
-  return q ? hit.concat([null]) : hit;
-}
-function choose(c) {
-  pick = c || { id: 'waitlist', name: uni.value.trim() || 'Other university', waitlist: true };
-  uni.value = c ? c.name : uni.value.trim();
-  show([]); act = -1;
-  wait.hidden = !pick.waitlist;
-  if (pick.waitlist) wait.textContent = 'Larzo isn\'t on ' + (uni.value || 'your campus') + ' yet. Sign up and we\'ll text you when it is.';
-  $('go').textContent = pick.waitlist ? 'Join the waitlist' : 'Get started for free';
-}
-uni.addEventListener('input', () => { pick = null; act = -1; wait.hidden = true; show(matches()); });
-uni.addEventListener('focus', () => show(matches()));
-uni.addEventListener('keydown', e => {
-  const items = list._items || [];
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!items.length) return show(matches()); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; show(items); uni.setAttribute('aria-activedescendant', 'u' + act); }
-  else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); choose(items[act]); }
-  else if (e.key === 'Escape') show([]);
-});
-list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(list._items[+li.dataset.i]); } });
-document.addEventListener('click', e => { if (!e.target.closest('.combo')) show([]); });
+// Cloudflare Turnstile
+let cfToken = '', cfId = null;
+window.larzoCf = () => {
+  if (!TURNSTILE_SITEKEY || !window.turnstile) return;
+  cfId = turnstile.render('#cf', { sitekey: TURNSTILE_SITEKEY, callback: t => { cfToken = t; }, 'expired-callback': () => { cfToken = ''; }, 'error-callback': () => { cfToken = ''; } });
+};
+if (window.turnstile) window.larzoCf();
 
 // Submit
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const err = $('err'); err.hidden = true;
-  if (!pick && uni.value.trim()) { const exact = CAMPUSES.find(c => c.name.toLowerCase() === uni.value.trim().toLowerCase()); choose(exact || null); }
+  const firstName = $('fname').value.trim(), email = $('email').value.trim();
   const digits = $('phone').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
   const problems = [];
-  if (!pick) problems.push('choose your university');
-  if (!$('fname').value.trim()) problems.push('add your first name');
-  if (!$('yr').value) problems.push('choose your student\'s year');
+  if (!firstName) problems.push('add your first name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('enter a valid email');
   if (digits.length !== 10) problems.push('enter a 10-digit US mobile number');
   if (!$('age').checked) problems.push('confirm you\'re 18 or older');
-  if (!$('tc').checked) problems.push('agree to receive texts');
+  if (!$('terms').checked) problems.push('agree to the Terms and Privacy Policy');
+  if (!cfToken) problems.push('complete the verification check');
   if (problems.length) { err.textContent = 'Please ' + problems.join(', ') + '.'; err.hidden = false; return; }
-  const data = { university_id: pick.id, university: pick.name, waitlist: !!pick.waitlist, first_name: $('fname').value.trim(), student_year: $('yr').value, phone: '+1' + digits, age_18: true, sms_consent: true, consent_text: $('tc').innerText, ref: ref || null, source: 'larzo.app/families' };
+  const smsConsent = $('tc').checked;
+  const body = { firstName, email, phone: '+1' + digits, consent: true, smsConsent, source: SOURCE, cfToken };
   $('go').disabled = true;
   try {
-    if (ENDPOINT) { const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error(r.status); }
-    const name = esc(data.first_name);
-    $('f').innerHTML = '<div class="done" role="status"><h3>' + (data.waitlist ? 'You\'re on the list, ' + name + '.' : 'Check your phone, ' + name + '.') + '</h3><p>' + (data.waitlist ? 'We\'ll text you when Larzo is available for ' + esc(data.university) + ' families.' : 'Larzo will text you in a moment to confirm. Reply YES to start.') + '</p>' + (ENDPOINT ? '' : '<p><b>Draft:</b> nothing was sent. This page isn\'t connected to Larzo yet.</p>') + '</div>';
+    const r = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error || j.message || ''; } catch (x) {} throw new Error(m); }
+    const name = esc(firstName);
+    $('f').innerHTML = '<div class="done" role="status"><h3>Thanks, ' + name + '!</h3><p>You\'re signed up.' + (smsConsent ? ' Watch for a text from Larzo.' : '') + '</p></div>';
   } catch (x) {
-    $('go').disabled = false; err.textContent = 'Something went wrong. Please try again in a minute.'; err.hidden = false;
+    $('go').disabled = false;
+    err.textContent = (x.message && x.message.length < 200 ? x.message : 'Something went wrong.') + ' Please try again.';
+    err.hidden = false;
+    cfToken = ''; if (window.turnstile && cfId !== null) turnstile.reset(cfId);
   }
 });
 }
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=larzoCf" async defer></script>
 </body>
 </html>
